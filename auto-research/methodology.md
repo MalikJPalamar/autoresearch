@@ -799,7 +799,12 @@ classification responsiveness only. Effective starting the 2026-11-27
 report. Report 1/3 (Nov 27): 0 applications — a dedicated per-ticker
 ratings-action search found no qualifying S&P/Moody's/Fitch action
 dated within the current window for any of the 18 tickers — logged as
-a 0-opportunity report, not a 0-fire report.
+a 0-opportunity report, not a 0-fire report. Report 2/3 (Nov 30): 0
+applications again — the same dedicated search found only an unrelated
+Fitch affirmation (Standard Chartered, Nov 5) and an unidentified
+sovereign S&P action (Nov 13), neither relevant to this portfolio.
+Running 2-report average CS 75.49 vs. baseline 75.49 (delta 0.00).
+Resolves ~2026-12-01.
 
 ---
 
