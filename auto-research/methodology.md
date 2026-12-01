@@ -780,14 +780,19 @@ and was DISCARDED: 3-report average CS 75.49 vs. baseline 75.49 (delta
 0.00). Per this project's exact-zero-delta precedent (format-015,
 format-023, format-034, format-038, format-040, format-041), reverted
 per the auto-evolve rule. The rule never fired a single application in
-any of its 3 evaluation reports — a dedicated per-ticker S&P/Moody's/
-Fitch ratings-action search across TSM/ASML/AMAT/LRCX, VST/CEG/NRG, and
-LMT/RTX/BAH found nothing dated within the window on any of the 3
-sessions (only an unrelated Fitch affirmation on Standard Chartered and
-an unidentified sovereign S&P action surfaced) — so the decision
-reflects the rarity of a qualifying same-session rating action within
-this 18-ticker universe, not a demonstrated defect in the override
-logic itself. This is the 11th consecutive zero-fire discard among this
+any of its 3 evaluation reports — a dedicated S&P/Moody's/Fitch
+ratings-action search explicitly naming TSM/ASML/AMAT/LRCX, VST/CEG/NRG,
+and LMT/RTX/BAH (the 10 tickers the experiment's own motivation called
+out as most capital-intensive/relevant; NVDA/AMD/GOOGL/MSFT/META/OKLO/
+SMR/PLTR were not explicitly searched in any of the 3 reports — caught
+by an automated PR review, Codex, before this report merged) found
+nothing dated within the window on any of the 3 sessions (only an
+unrelated Fitch affirmation on Standard Chartered and an unidentified
+sovereign S&P action surfaced) — so the decision reflects the rarity of
+a qualifying same-session rating action within that searched subset,
+not a demonstrated defect in the override logic itself; the 0-fire
+outcome and the zero-delta DISCARD math are unaffected by this scope
+correction. This is the 11th consecutive zero-fire discard among this
 project's "confirmed-same-session-event override" family (RSI-threshold
 format-012, golden/death-cross format-017, MACD format-018, earnings
 format-020, extreme-volume format-021, momentum-tilt format-030,
@@ -803,10 +808,11 @@ reverted on DISCARD. Signal-logic/data-source-prioritization
 experiment, pre-approved by Malik 2026-08-20 (auto-evolve, no fresh
 approval needed). Motivated by the 2026-12-01 session's clean
 demonstration that AP/wire-service index-recap queries ("how major US
-stock indexes fared Tuesday" and similar phrasing) reliably surface
-confirmed, multi-source, exact-date **index-level** closes (S&P/
-Nasdaq/Dow) even on sessions where every other query style fails to
-find anything — a capability this project had used informally and
+stock indexes fared Tuesday" and similar phrasing) reliably surface a
+confirmed, exact-date **index-level** close (S&P/Nasdaq/Dow) even on
+sessions where every other query style fails to find anything (today's
+own application was single-sourced on the exact closing figures, not
+multi-source corroborated — corrected per an automated PR review, Codex) — a capability this project had used informally and
 inconsistently until now. Rule: run a dedicated wire-service-recap
 query first each session for macro/index data specifically, before
 falling back to generic sector/ticker phrasing. Does **not** extend to
@@ -819,9 +825,9 @@ touch, it is unlikely to move CS — proposed anyway because it is cheap,
 measurably improves macro-section freshness in the report narrative,
 and the auto-evolve rule does not condition proposing an experiment on
 predicting a CS-moving result. Effective starting the 2026-12-01
-report. Report 1/3 (Dec 1): 1 successful application — confirmed,
-3-source-corroborated S&P 500 (7,404.20, +0.8%), Nasdaq (24,800.05,
-+1.3%), and Dow (50,935.33, +0.2%) closes, the first fully
+report. Report 1/3 (Dec 1): 1 successful application — confirmed
+(single-sourced, AP/WTOP wire) S&P 500 (7,404.20, +0.8%), Nasdaq
+(24,800.05, +1.3%), and Dow (50,935.33, +0.2%) closes, the first fully
 macro-confirmed session since Nov 27.
 
 ---
