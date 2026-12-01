@@ -773,38 +773,56 @@ pre-2026-11-25 form (52-week-extreme closes are no longer a recognized
 AS-scoring anchor channel; still usable as narrative/catalyst color
 without a dedicated scoring mechanism).
 
-### Credit-Rating Action Confirmation Override (format-044, ACTIVE since 2026-11-27, report 1/3)
+### Credit-Rating Action Confirmation Override (format-044) — DISCARDED 2026-12-01
 
-3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-11-27 CS),
-reverted on DISCARD. Signal-logic experiment, pre-approved by Malik
-2026-08-20 (auto-evolve, no fresh approval needed). Motivated by a gap
-in this project's "confirmed-same-session-event override" family:
-earnings (format-020), analyst-rating-actions (format-019), insider
-Form-4s (format-041), SEC filings (format-038), and governance events
-(format-040) have all been tried, but credit-rating-agency actions
-(S&P Global Ratings, Moody's, Fitch upgrades/downgrades/outlook
-changes) — equally dated and well-corroborated, and particularly
-relevant to this portfolio's capital-intensive names (TSM/ASML/AMAT/
-LRCX capex cycles, VST/CEG/NRG utility-grade debt, LMT/RTX/BAH
-government-contract-backed credit profiles) — have never been tried.
-Rule: when a ticker receives a confirmed, dated rating action from
-S&P/Moody's/Fitch within the 5-trading-day signal-scoring window,
-treat it as a same-session catalyst justifying a directional nudge (an
-upgrade/positive-outlook action supports relaxing a WATCH toward
-ACCUMULATE if other fundamentals concur; a downgrade/negative-outlook
-action supports tilting toward AVOID), logged and reverted on DISCARD
-exactly as the other override-family experiments have been. Does not
-relax the exact-date price-anchor convention; targets signal-
-classification responsiveness only. Effective starting the 2026-11-27
-report. Report 1/3 (Nov 27): 0 applications — a dedicated per-ticker
-ratings-action search found no qualifying S&P/Moody's/Fitch action
-dated within the current window for any of the 18 tickers — logged as
-a 0-opportunity report, not a 0-fire report. Report 2/3 (Nov 30): 0
-applications again — the same dedicated search found only an unrelated
-Fitch affirmation (Standard Chartered, Nov 5) and an unidentified
-sovereign S&P action (Nov 13), neither relevant to this portfolio.
-Running 2-report average CS 75.49 vs. baseline 75.49 (delta 0.00).
-Resolves ~2026-12-01.
+format-044 ran its full 3-report evaluation (2026-11-27 → 2026-12-01)
+and was DISCARDED: 3-report average CS 75.49 vs. baseline 75.49 (delta
+0.00). Per this project's exact-zero-delta precedent (format-015,
+format-023, format-034, format-038, format-040, format-041), reverted
+per the auto-evolve rule. The rule never fired a single application in
+any of its 3 evaluation reports — a dedicated per-ticker S&P/Moody's/
+Fitch ratings-action search across TSM/ASML/AMAT/LRCX, VST/CEG/NRG, and
+LMT/RTX/BAH found nothing dated within the window on any of the 3
+sessions (only an unrelated Fitch affirmation on Standard Chartered and
+an unidentified sovereign S&P action surfaced) — so the decision
+reflects the rarity of a qualifying same-session rating action within
+this 18-ticker universe, not a demonstrated defect in the override
+logic itself. This is the 11th consecutive zero-fire discard among this
+project's "confirmed-same-session-event override" family (RSI-threshold
+format-012, golden/death-cross format-017, MACD format-018, earnings
+format-020, extreme-volume format-021, momentum-tilt format-030,
+gap-reaction format-034, intraday-snapshot format-036, governance
+format-040, Form-4 format-041, now credit-rating format-044). See the
+2026-12-01 changelog entry for detail. This section is reverted to its
+pre-2026-11-27 form (no credit-rating-action override rule).
+
+### Wire-Service Macro-Recap Priority Search Protocol (format-045, ACTIVE since 2026-12-01, report 1/3)
+
+3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-12-01 CS),
+reverted on DISCARD. Signal-logic/data-source-prioritization
+experiment, pre-approved by Malik 2026-08-20 (auto-evolve, no fresh
+approval needed). Motivated by the 2026-12-01 session's clean
+demonstration that AP/wire-service index-recap queries ("how major US
+stock indexes fared Tuesday" and similar phrasing) reliably surface
+confirmed, multi-source, exact-date **index-level** closes (S&P/
+Nasdaq/Dow) even on sessions where every other query style fails to
+find anything — a capability this project had used informally and
+inconsistently until now. Rule: run a dedicated wire-service-recap
+query first each session for macro/index data specifically, before
+falling back to generic sector/ticker phrasing. Does **not** extend to
+individual-ticker prices, which wire recaps essentially never quote at
+the close; the chronic 18-ticker blackout is unaffected by this
+protocol and is tracked separately. Stated honestly up front: with
+AC/CV saturated at 100/100 since format-005 (Jun 22) and AS gated
+entirely by the individual-ticker blackout this protocol does not
+touch, it is unlikely to move CS — proposed anyway because it is cheap,
+measurably improves macro-section freshness in the report narrative,
+and the auto-evolve rule does not condition proposing an experiment on
+predicting a CS-moving result. Effective starting the 2026-12-01
+report. Report 1/3 (Dec 1): 1 successful application — confirmed,
+3-source-corroborated S&P 500 (7,404.20, +0.8%), Nasdaq (24,800.05,
++1.3%), and Dow (50,935.33, +0.2%) closes, the first fully
+macro-confirmed session since Nov 27.
 
 ---
 
