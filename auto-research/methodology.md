@@ -828,7 +828,12 @@ predicting a CS-moving result. Effective starting the 2026-12-01
 report. Report 1/3 (Dec 1): 1 successful application — confirmed
 (single-sourced, AP/WTOP wire) S&P 500 (7,404.20, +0.8%), Nasdaq
 (24,800.05, +1.3%), and Dow (50,935.33, +0.2%) closes, the first fully
-macro-confirmed session since Nov 27.
+macro-confirmed session since Nov 27. Report 2/3 (Dec 2): 0
+applications — a total blackout at both index and ticker level (only
+the 2nd since the chronic outage began, likely a timing artifact of
+the session starting ~36 minutes after the 4pm ET close rather than a
+defect in the query style). Running 2-report average CS 75.49 vs.
+baseline 75.49 (delta 0.00). Resolution (report 3/3) due next session.
 
 ---
 
