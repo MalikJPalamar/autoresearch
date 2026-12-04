@@ -727,39 +727,142 @@ format-036, governance format-040, now Form-4 format-041). See the
 2026-11-20 changelog entry for detail. This section is reverted to its
 pre-2026-11-18 form (no Form-4 insider-transaction override rule).
 
-### Ex-Dividend-Adjusted Move Confirmation Protocol (format-042, ACTIVE since 2026-11-20, report 1/3)
+### Ex-Dividend-Adjusted Move Confirmation Protocol (format-042) — DISCARDED 2026-11-25
 
-3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-11-20 CS),
-reverted on DISCARD. Signal-logic experiment, pre-approved by Malik
-2026-08-20 (auto-evolve, no fresh approval needed). Motivated by a
-recurring, concrete error source already caught twice in this
-project's own history: BAH's Nov 12 ex-dividend date was originally
-mis-costed at the annualized $2.36/share rate instead of the confirmed
-quarterly $0.59/share rate (corrected 2026-11-19), and the 2026-11-20
-session independently surfaced two more live ex-dividend dates (MSFT,
-$0.98/share, ex-date Nov 19; RTX, ex-date Nov 20) with no standing
-mechanism to net them out before classifying a signal's forward move.
-Rule: when a ticker has a confirmed ex-dividend date falling within
-the 5-trading-day signal-scoring window, net the per-share dividend
-amount out of the raw price change before (a) classifying a
-5-day-lookback signal as correct/incorrect/neutral for AS purposes,
-and (b) describing a same-session price move as "real" selling/buying
-pressure in the report narrative. The window runs from the day *after*
-the origin date through the scoring date, inclusive — not from the
-origin date itself: if the origin date is itself an ex-dividend date,
-that day's settled close already reflects the mechanical drop, so
-including it in the netting window would double-count the adjustment
-and could flip an otherwise-correct verdict (caught by an automated PR
-review (Codex) before this report merged). Does not relax the
-exact-date price-anchor convention; targets AS-scoring precision and
-report-narrative accuracy only. Effective starting the 2026-11-20
-report. Report 1/3 (Nov 20):
-0 verdicts available to adjust (the Nov 13 signal batch scored 0
-decisive regardless of any ex-div netting, since no Nov 20 forward
-price was confirmed for any ticker) — logged as a 0-opportunity report,
-not a 0-fire report. MSFT (ex-div Nov 19) and RTX (ex-div Nov 20) are
-both live test candidates for report 2/3 or 3/3 once a confirmed
-forward price lands on or after those dates.
+format-042 ran its full 3-report evaluation (2026-11-20 → 2026-11-25,
+spanning the weekday gap left by the Nov 23 report never making it
+into the merged git history — see the 2026-11-24 report's Note 2) and
+was DISCARDED: 3-report average CS 75.49 vs. baseline 75.49 (delta
+0.00). Per this project's exact-zero-delta precedent (format-015,
+format-023, format-034, format-035, format-038, format-040,
+format-041), reverted per the auto-evolve rule. Unlike most of this
+project's "confirmed-same-session-event override" discards, this was
+not a zero-*fire* result but a zero-*opportunity* one: the rule's live
+test candidates were genuine and well-documented throughout its run —
+RTX's Nov 20 ex-dividend ($0.73/share, company press release plus 2
+trackers) and MSFT's Nov 19 ex-dividend ($0.98/share) — but in all 3
+evaluation reports (Nov 20 scoring the Nov 13 batch, Nov 24 scoring
+the Nov 17 batch, Nov 25 scoring the Nov 18 batch) the underlying
+5-day-lookback batch itself scored zero decisive verdicts for any of
+the 18 tickers, so the rule never once had an actual verdict to
+adjust. The chronic exact-date origin-price blackout didn't just
+limit this rule's effect size, as with most prior discards — it
+prevented the rule from being exercised at all. See the 2026-11-25
+changelog entry for detail. This section is reverted to its
+pre-2026-11-20 form (no ex-div netting rule); informally, netting a
+confirmed ex-dividend amount out of a raw price change before
+describing a move as "real" buying/selling pressure remains good
+practice without a dedicated template section.
+
+### Confirmed 52-Week-Extreme Anchor Protocol (format-043) — DISCARDED 2026-11-27
+
+format-043 ran its full 3-report evaluation (2026-11-25 → 2026-11-27)
+and was DISCARDED: 3-report average CS 75.49 vs. baseline 75.49 (delta
+0.00). Per this project's exact-zero-delta precedent (format-015,
+format-023, format-034, format-035, format-038, format-040, format-041,
+format-042), reverted per the auto-evolve rule. The rule never found a
+single qualifying application in any of its 3 evaluation reports — no
+dated news item explicitly stating a ticker **closed** (as opposed to
+touched intraday) at a new 52-week high or low within the active
+5-day-lookback window was ever found, a clean 3-for-3 zero-opportunity
+result (not a zero-fire one) despite a dedicated search each session.
+This is the 4th consecutive exact-zero-delta DISCARD in a row
+(format-040, format-041, format-042, now format-043). See the
+2026-11-27 changelog entry for detail. This section is reverted to its
+pre-2026-11-25 form (52-week-extreme closes are no longer a recognized
+AS-scoring anchor channel; still usable as narrative/catalyst color
+without a dedicated scoring mechanism).
+
+### Credit-Rating Action Confirmation Override (format-044) — DISCARDED 2026-12-01
+
+format-044 ran its full 3-report evaluation (2026-11-27 → 2026-12-01)
+and was DISCARDED: 3-report average CS 75.49 vs. baseline 75.49 (delta
+0.00). Per this project's exact-zero-delta precedent (format-015,
+format-023, format-034, format-038, format-040, format-041), reverted
+per the auto-evolve rule. The rule never fired a single application in
+any of its 3 evaluation reports — a dedicated S&P/Moody's/Fitch
+ratings-action search explicitly naming TSM/ASML/AMAT/LRCX, VST/CEG/NRG,
+and LMT/RTX/BAH (the 10 tickers the experiment's own motivation called
+out as most capital-intensive/relevant; NVDA/AMD/GOOGL/MSFT/META/OKLO/
+SMR/PLTR were not explicitly searched in any of the 3 reports — caught
+by an automated PR review, Codex, before this report merged) found
+nothing dated within the window on any of the 3 sessions (only an
+unrelated Fitch affirmation on Standard Chartered and an unidentified
+sovereign S&P action surfaced) — so the decision reflects the rarity of
+a qualifying same-session rating action within that searched subset,
+not a demonstrated defect in the override logic itself; the 0-fire
+outcome and the zero-delta DISCARD math are unaffected by this scope
+correction. This is the 11th consecutive zero-fire discard among this
+project's "confirmed-same-session-event override" family (RSI-threshold
+format-012, golden/death-cross format-017, MACD format-018, earnings
+format-020, extreme-volume format-021, momentum-tilt format-030,
+gap-reaction format-034, intraday-snapshot format-036, governance
+format-040, Form-4 format-041, now credit-rating format-044). See the
+2026-12-01 changelog entry for detail. This section is reverted to its
+pre-2026-11-27 form (no credit-rating-action override rule).
+
+### Wire-Service Macro-Recap Priority Search Protocol (format-045) — DISCARDED 2026-12-03
+
+format-045 ran its full 3-report evaluation (2026-12-01 → 2026-12-03)
+and was DISCARDED: 3-report average CS 75.49 vs. baseline 75.49 (delta
+0.00). Per this project's exact-zero-delta precedent (format-015,
+format-023, format-034, format-035, format-038, format-040, format-041,
+format-044), reverted per the auto-evolve rule. The protocol genuinely
+worked as designed on 2 of its 3 reports — a full, confirmed macro
+read on Dec 1 (S&P/Nasdaq/Dow all confirmed via AP/WTOP wire) and a
+partial one on Dec 3 (Dow confirmed 2-source, ending a 7-session win
+streak; S&P/Nasdaq found but in outright directional dispute between
+sources) — and correctly produced nothing on Dec 2's total blackout.
+Despite that, with AC/CV pinned at 100/100 since format-005 (Jun 22),
+macro-section freshness alone cannot move CS; only AS can, and AS
+remains gated entirely by the individual-ticker price blackout this
+protocol explicitly did not target (by its own original design). See
+the 2026-12-03 changelog entry for detail. This section is reverted to
+its pre-2026-12-01 form (no dedicated wire-recap-priority search
+rule); running a wire-service-style index-recap query first each
+session remains available as informal good practice. The one concrete
+byproduct of this experiment — the discovery that market-wrap
+live-blogs sometimes name individual tickers with same-session
+percentage moves in prose (the Dec 3 NVDA/Huang-testimony catch) — is
+not lost: it motivates the format-046 activation immediately below.
+
+### Market-Wrap Live-Blog Ticker-Move Protocol (format-046, ACTIVE since 2026-12-03, report 1/3)
+
+3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-12-03 CS),
+reverted on DISCARD. Signal-logic/data-source-prioritization
+experiment, pre-approved by Malik 2026-08-20 (auto-evolve, no fresh
+approval needed). Motivated directly by format-045's one genuine
+byproduct: on 2026-12-03, a live-blog-style market-wrap article
+(Yahoo Finance "Stock market today," syndicated Kiplinger/CNBC
+coverage) explicitly named NVDA and stated its same-session
+percentage move in prose ("shedding 0.8% after ... Jensen Huang
+testified before the Senate Banking Committee") — the first
+individual-ticker catch of any kind since the blackout deepened on
+Nov 23, found via a search style this project had not previously run
+as a dedicated, repeatable query. Rule: in addition to the standing
+wire-recap index query, run a dedicated live-blog/market-wrap search
+("stock market today" + date) specifically for named-ticker prose
+mentions, and log (but do **not** adopt as a confirmed exact-dollar
+close) any single-sourced named-ticker percentage move it surfaces, as
+directional-only color in the per-sector tables and Operational Notes.
+Explicitly does **not** relax the exact-dollar-anchor convention used
+for AS scoring or the sector tables' primary price field — a prose
+percentage move with no second source and no dollar figure is not
+scoring-grade under this project's standing confirmation bar. Honestly
+scoped up front: like format-045, this is unlikely to move CS while
+AC/CV remain saturated at 100/100, since it deliberately does not
+change what counts as a confirmed price for AS purposes — it only
+adds narrative color and a research lead for Loop 2 to watch for a
+future, better-corroborated version of the same finding. Effective
+starting the 2026-12-03 report. Report 1/3 (Dec 3): 1 application
+(NVDA −0.8%, single-sourced, logged not adopted). Report 2/3 (Dec 4):
+2 applications (NVDA and AMD both named in a confirmed, 2-source
+broad AI-sector selloff tied to NVDA's reported 10-Q filing-deadline
+miss; NVDA's magnitude itself disputed 4.5%-8% across sources, AMD's
+magnitude not given by any source) — both logged as directional-only
+color, neither adopted as a confirmed exact-dollar close. Running
+2-report average CS = (75.49 + 75.49) / 2 = 75.49 vs. baseline_cs
+75.49 (delta 0.00). One more report needed, expected ~2026-12-07.
 
 ---
 
