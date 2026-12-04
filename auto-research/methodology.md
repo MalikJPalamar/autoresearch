@@ -855,7 +855,14 @@ change what counts as a confirmed price for AS purposes — it only
 adds narrative color and a research lead for Loop 2 to watch for a
 future, better-corroborated version of the same finding. Effective
 starting the 2026-12-03 report. Report 1/3 (Dec 3): 1 application
-(NVDA −0.8%, single-sourced, logged not adopted).
+(NVDA −0.8%, single-sourced, logged not adopted). Report 2/3 (Dec 4):
+2 applications (NVDA and AMD both named in a confirmed, 2-source
+broad AI-sector selloff tied to NVDA's reported 10-Q filing-deadline
+miss; NVDA's magnitude itself disputed 4.5%-8% across sources, AMD's
+magnitude not given by any source) — both logged as directional-only
+color, neither adopted as a confirmed exact-dollar close. Running
+2-report average CS = (75.49 + 75.49) / 2 = 75.49 vs. baseline_cs
+75.49 (delta 0.00). One more report needed, expected ~2026-12-07.
 
 ---
 
