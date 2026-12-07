@@ -826,43 +826,56 @@ live-blogs sometimes name individual tickers with same-session
 percentage moves in prose (the Dec 3 NVDA/Huang-testimony catch) — is
 not lost: it motivates the format-046 activation immediately below.
 
-### Market-Wrap Live-Blog Ticker-Move Protocol (format-046, ACTIVE since 2026-12-03, report 1/3)
+### Market-Wrap Live-Blog Ticker-Move Protocol (format-046) — DISCARDED 2026-12-07
 
-3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-12-03 CS),
+format-046 ran its full 3-report evaluation (2026-12-03 → 2026-12-07)
+and was DISCARDED: 3-report average CS 75.49 vs. baseline 75.49 (delta
+0.00). Per this project's exact-zero-delta precedent (format-015,
+format-023, format-032, format-034, format-035, format-038,
+format-040, format-041, format-044, format-045), reverted per the
+auto-evolve rule. The protocol genuinely surfaced named-ticker color
+on all 3 reports (NVDA Dec 3; NVDA/AMD Dec 4; NVDA/Tesla Dec 7) but,
+by its own explicit design, never adopted any of it as a confirmed
+exact-dollar close eligible for AS scoring — so it could not move CS
+even in principle while AC/CV remain pinned at 100/100 since format-005
+(Jun 22). Its one durable byproduct — Dec 7's discovery that
+aggregator/syndication sites can independently corroborate an exact
+NVDA close when primary US financial media carry only a percentage —
+motivates format-047 immediately below. See the 2026-12-07 changelog
+entry for detail. This section is reverted to its pre-2026-12-03 form
+(no standing market-wrap-color-logging rule).
+
+### International/Aggregator Closing-Quote Crosscheck Protocol (format-047, ACTIVE since 2026-12-07, report 1/3)
+
+3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-12-07 CS),
 reverted on DISCARD. Signal-logic/data-source-prioritization
 experiment, pre-approved by Malik 2026-08-20 (auto-evolve, no fresh
-approval needed). Motivated directly by format-045's one genuine
-byproduct: on 2026-12-03, a live-blog-style market-wrap article
-(Yahoo Finance "Stock market today," syndicated Kiplinger/CNBC
-coverage) explicitly named NVDA and stated its same-session
-percentage move in prose ("shedding 0.8% after ... Jensen Huang
-testified before the Senate Banking Committee") — the first
-individual-ticker catch of any kind since the blackout deepened on
-Nov 23, found via a search style this project had not previously run
-as a dedicated, repeatable query. Rule: in addition to the standing
-wire-recap index query, run a dedicated live-blog/market-wrap search
-("stock market today" + date) specifically for named-ticker prose
-mentions, and log (but do **not** adopt as a confirmed exact-dollar
-close) any single-sourced named-ticker percentage move it surfaces, as
-directional-only color in the per-sector tables and Operational Notes.
-Explicitly does **not** relax the exact-dollar-anchor convention used
-for AS scoring or the sector tables' primary price field — a prose
-percentage move with no second source and no dollar figure is not
-scoring-grade under this project's standing confirmation bar. Honestly
-scoped up front: like format-045, this is unlikely to move CS while
-AC/CV remain saturated at 100/100, since it deliberately does not
-change what counts as a confirmed price for AS purposes — it only
-adds narrative color and a research lead for Loop 2 to watch for a
-future, better-corroborated version of the same finding. Effective
-starting the 2026-12-03 report. Report 1/3 (Dec 3): 1 application
-(NVDA −0.8%, single-sourced, logged not adopted). Report 2/3 (Dec 4):
-2 applications (NVDA and AMD both named in a confirmed, 2-source
-broad AI-sector selloff tied to NVDA's reported 10-Q filing-deadline
-miss; NVDA's magnitude itself disputed 4.5%-8% across sources, AMD's
-magnitude not given by any source) — both logged as directional-only
-color, neither adopted as a confirmed exact-dollar close. Running
-2-report average CS = (75.49 + 75.49) / 2 = 75.49 vs. baseline_cs
-75.49 (delta 0.00). One more report needed, expected ~2026-12-07.
+approval needed). Motivated directly by a genuine Dec 7 find: with
+NVDA's Dec 4 close widely reported only as "-7.8%" in prose by US
+outlets, a German retail-finance site citing "Nasdaq-Schlusskurse"
+(Nasdaq closing quotes) gave an exact figure ($138.81) that
+independently agreed, within ~0.1%, with a separate TechFlow
+newsletter figure sourced to Bitget market data (-7.8% off the same
+confirmed $150.57 Dec 3 base) — two source types this project had not
+previously used as a price-confirmation channel. Rule: when primary
+US financial-media sources (Yahoo, CNBC, Bloomberg-syndicated wires)
+carry only a percentage move with no settled dollar figure for a
+ticker, run a dedicated secondary search for non-US-market-press
+aggregators that re-publish US exchange closing quotes (crypto-
+exchange-adjacent data aggregators, European/Asian retail-finance
+mirrors citing exchange closing-quote feeds), and treat two such
+independent aggregator figures that agree within ~0.1% as a confirmed
+exact-dollar close under the standing 2-source rule. Explicitly does
+**not** relax the 2-source-agreement bar itself — only widens which
+source types may supply the two sources; a single aggregator figure
+alone remains insufficient. Effective starting the 2026-12-07 report.
+Report 1/3 (Dec 7): 1 application (NVDA's Dec 4 close, $138.81/-7.81%,
+adopted, retroactively superseding the Nov 23 $165.05 anchor — see
+the 2026-12-07 report Note 3). Baseline CS 75.49; today's CS 75.49
+(delta 0.00 so far — the adoption is retroactive to Dec 4 and does not
+change Dec 7's own AS, since the Nov 30 lookback origin for today's
+scoring batch is independently blocked). Two more reports needed,
+expected resolution ~2026-12-10.
 
 ---
 
