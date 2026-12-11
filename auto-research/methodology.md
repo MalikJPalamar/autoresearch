@@ -845,37 +845,59 @@ motivates format-047 immediately below. See the 2026-12-07 changelog
 entry for detail. This section is reverted to its pre-2026-12-03 form
 (no standing market-wrap-color-logging rule).
 
-### International/Aggregator Closing-Quote Crosscheck Protocol (format-047, ACTIVE since 2026-12-07, report 1/3)
+### International/Aggregator Closing-Quote Crosscheck Protocol (format-047) — DISCARDED 2026-12-11
 
-3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-12-07 CS),
-reverted on DISCARD. Signal-logic/data-source-prioritization
-experiment, pre-approved by Malik 2026-08-20 (auto-evolve, no fresh
-approval needed). Motivated directly by a genuine Dec 7 find: with
-NVDA's Dec 4 close widely reported only as "-7.8%" in prose by US
-outlets, a German retail-finance site citing "Nasdaq-Schlusskurse"
-(Nasdaq closing quotes) gave an exact figure ($138.81) that
-independently agreed, within ~0.1%, with a separate TechFlow
-newsletter figure sourced to Bitget market data (-7.8% off the same
-confirmed $150.57 Dec 3 base) — two source types this project had not
-previously used as a price-confirmation channel. Rule: when primary
-US financial-media sources (Yahoo, CNBC, Bloomberg-syndicated wires)
-carry only a percentage move with no settled dollar figure for a
-ticker, run a dedicated secondary search for non-US-market-press
-aggregators that re-publish US exchange closing quotes (crypto-
-exchange-adjacent data aggregators, European/Asian retail-finance
-mirrors citing exchange closing-quote feeds), and treat two such
-independent aggregator figures that agree within ~0.1% as a confirmed
-exact-dollar close under the standing 2-source rule. Explicitly does
-**not** relax the 2-source-agreement bar itself — only widens which
-source types may supply the two sources; a single aggregator figure
-alone remains insufficient. Effective starting the 2026-12-07 report.
-Report 1/3 (Dec 7): 1 application (NVDA's Dec 4 close, $138.81/-7.81%,
-adopted, retroactively superseding the Nov 23 $165.05 anchor — see
-the 2026-12-07 report Note 3). Baseline CS 75.49; today's CS 75.49
-(delta 0.00 so far — the adoption is retroactive to Dec 4 and does not
-change Dec 7's own AS, since the Nov 30 lookback origin for today's
-scoring batch is independently blocked). Two more reports needed,
-expected resolution ~2026-12-10.
+format-047 ran its full 3-report evaluation (2026-12-07 → 2026-12-11,
+with no report on 2026-12-09 or 2026-12-10 — the scheduled trigger did
+not fire on either date, a gap distinct from the chronic data-source
+blackout; see the 2026-12-11 changelog entry) and was DISCARDED:
+3-report average CS 75.49 vs. baseline 75.49 (delta 0.00). Per this
+project's exact-zero-delta precedent (format-015, format-023,
+format-034, format-035, format-038, format-040, format-041, format-044,
+format-045, format-046), reverted per the auto-evolve rule. The rule
+fired once across its run — NVDA's Dec 4 close ($138.81/-7.81%),
+confirmed via a German Nasdaq-closing-quote aggregator cross-checked
+against a Bitget-sourced newsletter figure, adopted on report 1/3 (Dec
+7) and correctly retained through report 2/3 (Dec 8, 0 new
+applications — NVDA's Dec 7 close cleared confirmation via the
+ordinary 2-source rule before format-047's wider eligibility was even
+needed) and report 3/3 (Dec 11, 0 applications — no same-session
+dollar-figure gap existed to crosscheck for any of the 18 tickers).
+Despite the one genuine, durable fire, the effect was too small to
+move a cumulative 1100+-decision AS denominator with AC/CV saturated
+at 100/100 — the same "logic worked, CS didn't move" pattern as
+several prior experiments in this family. This section is reverted to
+its pre-2026-12-07 form (no dedicated aggregator-crosscheck rule); the
+one real application (NVDA, Dec 4 close) is not retroactively undone,
+consistent with how prior real-but-insufficient fires were treated on
+their own DISCARDs.
+
+### Confirmed Material-Disclosure Multi-Session Reaction Window (format-048, ACTIVE since 2026-12-11, report 1/3)
+
+3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-12-11 CS),
+reverted on DISCARD. Signal-logic experiment, pre-approved by Malik
+2026-08-20 (auto-evolve, no fresh approval needed). Motivated by
+NVDA's confirmed Form 10-Q, filed Dec 9, 2026 within its five-day
+Form 12b-25 extension, disclosing that disclosure controls were not
+effective as of Oct 25, 2026 and that prior internal-control-over-
+financial-reporting conclusions should no longer be relied upon (no
+restatement) — a clean, dated, 2-source-confirmed material-disclosure
+event. Prior same-session-only override experiments in this family
+(earnings format-020, gap-reaction format-034, SEC-filing format-038)
+may have missed reactions that take 1-2 sessions to fully price in
+after a filing. Rule: when a ticker has a confirmed SEC filing
+(8-K/10-Q/6-K/12b-25 or equivalent) disclosing a material event,
+extend the override/reinforcement eligibility window to the filing
+date plus the following 2 trading days (vs. same-session-only in
+prior experiments), applying to that ticker's discretionary signal
+narrative (not a relaxation of the exact-date price-anchor convention
+governing AS). Effective starting the 2026-12-11 report. Report 1/3
+(Dec 11): 1 application — NVDA's confirmed Dec 9 10-Q material-
+weakness disclosure falls within the window (Dec 9 + 2TD = Dec 10,
+11), reinforcing the standing WATCH classification (no signal change,
+logged as a confirming application per this project's convention for
+real-but-non-overriding fires). Two more reports needed, expected
+resolution ~2026-12-15 or the next report session.
 
 ---
 
