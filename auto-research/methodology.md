@@ -872,7 +872,7 @@ one real application (NVDA, Dec 4 close) is not retroactively undone,
 consistent with how prior real-but-insufficient fires were treated on
 their own DISCARDs.
 
-### Confirmed Material-Disclosure Multi-Session Reaction Window (format-048, ACTIVE since 2026-12-11, report 1/3)
+### Confirmed Material-Disclosure Multi-Session Reaction Window (format-048, ACTIVE since 2026-12-11, report 2/3)
 
 3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-12-11 CS),
 reverted on DISCARD. Signal-logic experiment, pre-approved by Malik
@@ -896,7 +896,12 @@ governing AS). Effective starting the 2026-12-11 report. Report 1/3
 weakness disclosure falls within the window (Dec 9 + 2TD = Dec 10,
 11), reinforcing the standing WATCH classification (no signal change,
 logged as a confirming application per this project's convention for
-real-but-non-overriding fires). Two more reports needed, expected
+real-but-non-overriding fires). Report 2/3 (Dec 14): 0 new
+applications — Jensen Huang's confirmed Dec 10 classified House
+Intelligence testimony does not qualify (testimony, not a filing); no
+other ticker produced a confirmed material SEC filing this session.
+Running total 1 application; 2-report average CS 75.49 vs baseline
+75.49 (delta 0.00 so far). One more report needed, expected
 resolution ~2026-12-15 or the next report session.
 
 ---
