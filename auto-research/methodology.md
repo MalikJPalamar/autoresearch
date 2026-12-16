@@ -872,37 +872,51 @@ one real application (NVDA, Dec 4 close) is not retroactively undone,
 consistent with how prior real-but-insufficient fires were treated on
 their own DISCARDs.
 
-### Confirmed Material-Disclosure Multi-Session Reaction Window (format-048, ACTIVE since 2026-12-11, report 2/3)
+### Confirmed Material-Disclosure Multi-Session Reaction Window (format-048) — DISCARDED 2026-12-16
 
-3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-12-11 CS),
-reverted on DISCARD. Signal-logic experiment, pre-approved by Malik
-2026-08-20 (auto-evolve, no fresh approval needed). Motivated by
-NVDA's confirmed Form 10-Q, filed Dec 9, 2026 within its five-day
-Form 12b-25 extension, disclosing that disclosure controls were not
-effective as of Oct 25, 2026 and that prior internal-control-over-
-financial-reporting conclusions should no longer be relied upon (no
-restatement) — a clean, dated, 2-source-confirmed material-disclosure
-event. Prior same-session-only override experiments in this family
-(earnings format-020, gap-reaction format-034, SEC-filing format-038)
-may have missed reactions that take 1-2 sessions to fully price in
-after a filing. Rule: when a ticker has a confirmed SEC filing
-(8-K/10-Q/6-K/12b-25 or equivalent) disclosing a material event,
-extend the override/reinforcement eligibility window to the filing
-date plus the following 2 trading days (vs. same-session-only in
-prior experiments), applying to that ticker's discretionary signal
-narrative (not a relaxation of the exact-date price-anchor convention
-governing AS). Effective starting the 2026-12-11 report. Report 1/3
-(Dec 11): 1 application — NVDA's confirmed Dec 9 10-Q material-
-weakness disclosure falls within the window (Dec 9 + 2TD = Dec 10,
-11), reinforcing the standing WATCH classification (no signal change,
-logged as a confirming application per this project's convention for
-real-but-non-overriding fires). Report 2/3 (Dec 14): 0 new
-applications — Jensen Huang's confirmed Dec 10 classified House
-Intelligence testimony does not qualify (testimony, not a filing); no
-other ticker produced a confirmed material SEC filing this session.
-Running total 1 application; 2-report average CS 75.49 vs baseline
-75.49 (delta 0.00 so far). One more report needed, expected
-resolution ~2026-12-15 or the next report session.
+format-048 ran its full 3-report evaluation (2026-12-11 → 2026-12-16,
+with no report on 2026-12-15 — a scheduler gap, not a chronic-blackout
+instance; see the 2026-12-16 changelog entry) and was DISCARDED:
+3-report average CS 75.49 vs. baseline 75.49 (delta 0.00). Per this
+project's exact-zero-delta precedent (format-015, format-023,
+format-034, format-035, format-038, format-040, format-041,
+format-044), reverted per the auto-evolve rule. The rule fired once
+across its run — NVDA's confirmed Dec 9 Form 10-Q material-weakness
+disclosure, reinforcing the standing WATCH classification on report
+1/3 — and zero times on reports 2/3 and 3/3 (Jensen Huang's confirmed
+Dec 10 classified testimony does not qualify, being testimony rather
+than a filing; no other ticker produced a confirmed material SEC
+filing in either window). With AC/CV saturated at 100/100 since
+format-005 (Jun 22), the one real fire was too small to move a
+cumulative 1100+-decision AS denominator — the same "logic worked, CS
+didn't move" pattern as several prior experiments in this family. This
+section is reverted to its pre-2026-12-11 form (no material-disclosure
+multi-session reaction window); the one real application (NVDA, Dec 11
+report) is not retroactively undone.
+
+### Year-Tag Mislabel Guard (format-049, ACTIVE since 2026-12-16, report 1/3)
+
+3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-12-16 CS),
+reverted on DISCARD. Signal-logic/data-source-confirmation experiment,
+pre-approved by Malik 2026-08-20 (auto-evolve, no fresh approval
+needed). Motivated by a concrete, repeated catch on the 2026-12-16
+report: a "Dec 15" quote for both LMT ($484.42) and RTX ($182.11),
+from the same source (Benzinga), each explicitly dated **2025** in
+that source's own page metadata/FAQ text — a calendar-recurrence bug
+distinct from format-024's existing plausibility check (neither figure
+implied an outlandish move from recent anchors; both would have passed
+a %-move sanity check while still being wrong by exactly one year).
+Rule: before accepting any WebSearch price result, explicitly
+cross-check the source's *stated year* (not just month/day) against
+the expected year wherever the source exposes it (FAQ text, metadata,
+an "as of" string, or an adjacent year-stamped field); a mismatch
+excludes the candidate regardless of how plausible its implied move
+looks, falling back to the next-best correctly-year-tagged anchor.
+Does not relax the exact-date price-anchor convention governing AS;
+targets data-source confirmation accuracy only. Effective starting the
+2026-12-16 report. Report 1/3 (Dec 16): 2 applications — LMT and RTX,
+both correctly excluded, both falling back to their next-best
+year-correct anchors (≈$619-623 range and $203.59 respectively).
 
 ---
 
