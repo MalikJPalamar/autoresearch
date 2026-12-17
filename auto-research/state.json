@@ -3,7 +3,7 @@
   "active_experiment": "format-049",
   "active_experiment_name": "Year-Tag Mislabel Guard",
   "experiment_start_date": "2026-12-16",
-  "reports_scored": 1,
+  "reports_scored": 2,
   "baseline_cs": 75.49,
   "awaiting_approval": true,
   "awaiting_approval_since": "2026-11-25",
@@ -11,10 +11,10 @@
   "queued_experiment": null,
   "queued_experiment_name": null,
   "queued_experiment_issue": null,
-  "last_report_date": "2026-12-16",
-  "last_scored_date": "2026-12-16",
+  "last_report_date": "2026-12-17",
+  "last_scored_date": "2026-12-17",
   "last_cs": 75.49,
   "last_as": 38.74,
   "updated_by": "loop1+loop2",
-  "updated_at": "2026-12-16T21:45:00Z"
+  "updated_at": "2026-12-17T21:45:00Z"
 }
