@@ -68,6 +68,8 @@ After each report or kept experiment, push to the current branch.
   (pre-approved by Malik 2026-08-20)
 - Requires approval: adding/removing layers, changing weights, modifying tickers,
   un-measured signal-logic changes
-- Current: format-011 Price Verification Protocol ACTIVE; format-012 RSI-Threshold
-  Signal Override APPROVED (issue #19) and queued behind it
+- Current: format-049 Year-Tag Mislabel Guard ACTIVE (started 2026-12-16); no
+  experiment queued behind it. (format-011/format-012 resolved back in August
+  2026; this line was stale for months — see auto-research/state.json for the
+  live pointer going forward.)
 - Never stop to ask — run autonomously until the session ends
