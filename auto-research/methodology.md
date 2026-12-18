@@ -894,29 +894,61 @@ section is reverted to its pre-2026-12-11 form (no material-disclosure
 multi-session reaction window); the one real application (NVDA, Dec 11
 report) is not retroactively undone.
 
-### Year-Tag Mislabel Guard (format-049, ACTIVE since 2026-12-16, report 1/3)
+### Year-Tag Mislabel Guard (format-049) — DISCARDED 2026-12-18
 
-3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-12-16 CS),
+format-049 ran its full 3-report evaluation (2026-12-16 → 2026-12-18)
+and was DISCARDED: 3-report average CS 75.49 vs. baseline 75.49 (delta
+0.00). Per this project's exact-zero-delta precedent (format-015,
+format-023, format-034, format-038, format-040, format-041,
+format-044, format-048), reverted per the auto-evolve rule. This was
+this project's best-firing data-source-confirmation experiment by a
+wide margin: **6 ordinary applications across its 3 reports** — LMT
+and RTX (report 1/3, 2026-12-16, both discarded 2025-dated Benzinga
+figures); AMD and PLTR (report 2/3, 2026-12-17, same pattern); NRG and
+a repeat PLTR sighting (report 3/3, 2026-12-18). Report 3/3 also
+surfaced a 7th, more consequential catch that falls outside the rule's
+own designed scope: an *already-adopted standing anchor* (VST's
+2026-12-16 "Dec 15, $168.25" figure, used to lift the format-022 hold)
+was independently confirmed by two sources to be year-tagged 2025, not
+2026 — a mislabel the rule never caught because it only screens newly
+found candidates before adoption, not anchors already carried forward.
+Despite this unusually strong firing record, CS still could not move —
+the same "logic worked, CS didn't move" pattern as the rest of this
+experiment family, given AC/CV saturation at 100/100 since format-005
+(Jun 22). See the 2026-12-18 changelog entry for detail. This section
+is reverted to its pre-2026-12-16 form (no year-tag mislabel guard on
+newly-found candidates); the six ordinary applications and the VST
+correction already made while it was active are not retroactively
+undone, consistent with how prior real-but-insufficient fires
+(format-019/028/029/031/032/033) were treated on their own DISCARDs.
+
+### Standing-Anchor Retroactive Year-Tag Audit (format-050, ACTIVE since 2026-12-18, report 1/3)
+
+3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-12-18 CS),
 reverted on DISCARD. Signal-logic/data-source-confirmation experiment,
 pre-approved by Malik 2026-08-20 (auto-evolve, no fresh approval
-needed). Motivated by a concrete, repeated catch on the 2026-12-16
-report: a "Dec 15" quote for both LMT ($484.42) and RTX ($182.11),
-from the same source (Benzinga), each explicitly dated **2025** in
-that source's own page metadata/FAQ text — a calendar-recurrence bug
-distinct from format-024's existing plausibility check (neither figure
-implied an outlandish move from recent anchors; both would have passed
-a %-move sanity check while still being wrong by exactly one year).
-Rule: before accepting any WebSearch price result, explicitly
-cross-check the source's *stated year* (not just month/day) against
-the expected year wherever the source exposes it (FAQ text, metadata,
-an "as of" string, or an adjacent year-stamped field); a mismatch
-excludes the candidate regardless of how plausible its implied move
-looks, falling back to the next-best correctly-year-tagged anchor.
-Does not relax the exact-date price-anchor convention governing AS;
-targets data-source confirmation accuracy only. Effective starting the
-2026-12-16 report. Report 1/3 (Dec 16): 2 applications — LMT and RTX,
-both correctly excluded, both falling back to their next-best
-year-correct anchors (≈$619-623 range and $203.59 respectively).
+needed). Directly motivated by format-049's final, most consequential
+catch (see its DISCARD entry above): VST's 2026-12-16 standing anchor
+("Dec 15, $168.25," used to lift the format-022 hold) was independently
+confirmed by two sources (Benzinga and MarketScreener, both explicitly
+dated "2025" in their own page text) to be a year-tag mislabel,
+undetected by format-049 because that rule only screens new candidates
+before adoption, never anchors already carried forward in later
+reports. Rule: whenever a WebSearch result resurfaces a source
+page/figure matching an already-adopted *standing* anchor (same
+ticker, date, and price) and that source exposes an explicit year tag,
+cross-check it against the expected year even though the anchor is
+already in use. On a mismatch: flag it prominently in that day's
+report, do **not** silently edit past report files (consistent with
+this project's no-retroactive-rewrite policy), and treat the standing
+anchor as suspect going forward, falling back to the next-best
+independently-dated figure. Any signal-level consequence (e.g. a
+format-022 hold mechanically re-engaging once a corrected dispute
+severity is restored to HIGH) is applied in the current day's report,
+not by editing history. Effective starting the 2026-12-18 report.
+Report 1/3 (Dec 18): 1 application — VST's Dec 16 anchor, confirmed
+mislabeled and corrected to a genuinely 2026-dated Dec 14 $127.60
+figure; format-022 hold re-engaged on VST the same day.
 
 ---
 
