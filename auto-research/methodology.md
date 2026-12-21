@@ -949,6 +949,12 @@ not by editing history. Effective starting the 2026-12-18 report.
 Report 1/3 (Dec 18): 1 application — VST's Dec 16 anchor, confirmed
 mislabeled and corrected to a genuinely 2026-dated Dec 14 $127.60
 figure; format-022 hold re-engaged on VST the same day.
+Report 2/3 (Dec 21): 0 applications — no resurfaced figure matched an
+already-adopted standing anchor by ticker/date/price this session (the
+one resurfaced NVDA item, the board's CEO-transition announcement, is
+the same confirmed Nov 12 event already on record, not a new
+year-tag-conflicting candidate). 1 more report needed; expected
+resolution ~2026-12-22 or the next report session.
 
 ---
 

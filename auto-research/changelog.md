@@ -1,5 +1,13 @@
 # Methodology Changelog
 
+## v1.4 — 2026-12-21 (format-050 report 2/3, 0 applications; sa-main unmerged 31 days; prices.sh blocked 79th session)
+
+- **format-050 report 2/3 (Dec 21): 0 applications.** No resurfaced WebSearch figure matched an already-adopted standing anchor by ticker/date/price this session. 1 more report needed; expected resolution ~Dec 22 or the next report session. baseline_cs remains 75.49 (the 2026-12-18 CS).
+- **No signal changes.** All 18 tickers unchanged from Dec 18; VST's format-022 hold and CEG's lift both continue. No Dec 21 price confirmed for any ticker; Dec 14 signal batch scored 0/18 decisive. AS unchanged 38.74% (435/1123); CS unchanged 75.49.
+- **Broad indices gained a fresh single-sourced Dec 18 close** (S&P 500 7,300.19 +1.44%, Dow 49,575.19 +1.23%, Nasdaq +1.92%, VIX lowest close since Oct 29, via InvestingLive) — a third straight relief-rally session; no Dec 19-21 print found.
+- **`sa-main` has not merged in 31 calendar days** (since PR #62 on Nov 20) — now the longest unmerged gap in this project's history, with 13 open, clean, CI-passing PRs (#70-#87) stacked on GitHub. This session fast-forward-merged the full Nov 24-Dec 18 chain (PR #87's branch) onto its own harness-designated branch and added today's report on top, but per the "push to no other branch without explicit permission" constraint did not push to or merge against `sa-main` directly. This remains a human merge decision outside this session's tooling permissions.
+- **`scripts/prices.sh` blocked for the 79th consecutive session** (unchanged egress-policy cause); **Supabase mirror sync failed for the 18th consecutive session**; **issue #68 remains open 26 days / 16 report-sessions** with no approval decision.
+
 ## v1.4 — 2026-12-18 (format-049 Year-Tag Mislabel Guard RESOLVED → DISCARD despite its best firing record yet; format-050 Standing-Anchor Retroactive Year-Tag Audit ACTIVATED on the discovery that a standing VST anchor was itself a year-tag mislabel; format-022 hold re-engages on VST, lifts on CEG; AMD/TSM/ASML/BAH/RTX gain fresher anchors; Micron's confirmed beat-and-raise; no Dec 18 price confirmed for any ticker, Dec 11 batch 0/18 evaluable)
 
 - **format-049 RESOLVED → DISCARD:** 3-report average CS 75.49 vs. baseline 75.49 (delta 0.00). Per this project's exact-zero-delta precedent, reverted. Firing record: 6 ordinary applications across 3 reports (LMT/RTX report 1/3; AMD/PLTR report 2/3; NRG/PLTR-repeat report 3/3) — the best record of any data-source-confirmation experiment in this project's history — plus a 7th, more consequential catch outside the rule's designed scope (see next bullet). Despite the strong firing record, CS could not move given AC/CV saturation at 100/100 since format-005.
