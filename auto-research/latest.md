@@ -1,28 +1,28 @@
-# SA Portfolio Daily Report — 2026-12-21
+# SA Portfolio Daily Report — 2026-12-22
 
-**Methodology:** v1.4 | **Experiment:** format-050 Standing-Anchor Retroactive Year-Tag Audit (report 2/3) | **Market Status:** POST-CLOSE (Monday, normal session) | **`scripts/prices.sh` BLOCKED, 79th consecutive session** (all-18 null, `source: none`, `curl: 403` on Yahoo/Stooq, unchanged confirmed egress-policy cause — this session's network allowlist excludes both hosts, per `/root/.ccr/README.md` diagnostic) | **No Dec 21 (today's) price confirmed for any of the 18 tickers** — the broad indices did gain a fresh single-sourced Dec 18 close (Note 2) | **Dec 14 signal batch scores 0/18 decisive** (21st straight PENDING-dominated cycle) | **AS unchanged 38.74% (435/1123); CS unchanged 75.49** | **format-050 report 2/3: 0 applications** (no standing-anchor year-tag mismatch found this session) | **No approval issues opened or closed** — issue #68 remains open since Nov 25, now 26 calendar days / 16 report-sessions | **Supabase mirror sync failed for the 18th consecutive session** | **Branch/PR backlog: `sa-main` has not advanced since the Nov 20 merge of PR #62 — now 31 calendar days.** This session fast-forward-merged the full unmerged Nov 24–Dec 18 chain (PR #87's branch) before adding today's report; per the harness's "push to no other branch without explicit permission" constraint, this session did not push to or merge against `sa-main` directly. This is now the single most consequential open item for Malik — see Alerts.
+**Methodology:** v1.4 | **Experiment:** format-050 Standing-Anchor Retroactive Year-Tag Audit (report 3/3, RESOLVES TODAY) → format-051 Broad-Index Beta-Adjusted Proxy Scoring Protocol (activated) | **Market Status:** POST-CLOSE (Tuesday, normal session) | **`scripts/prices.sh` BLOCKED, 80th consecutive session** (all-18 null, `source: none`, `curl: 403` on Yahoo/Stooq, unchanged confirmed egress-policy cause — this session's network allowlist excludes both hosts, per `/root/.ccr/README.md` diagnostic) | **No Dec 22 (today's) price confirmed for any of the 18 tickers** — no fresher broad-index print found either; freshest confirmed broad-index close remains Dec 18 (InvestingLive, single-sourced) | **No Dec 15 signal batch to score** — 2026-12-15 is the 5-trading-day-prior date, but no report was ever published that day (3rd scheduler gap this month, after Dec 9/10) — 0/18 evaluable this cycle, distinct from the chronic blackout | **AS unchanged 38.74% (435/1123); CS unchanged 75.49** | **format-050 RESOLVED: 3-report avg CS 75.49 vs. baseline 75.49, delta 0.00 = DISCARD** (exact-zero-delta precedent); **format-051 Broad-Index Beta-Adjusted Proxy Scoring Protocol ACTIVATED same day** (report 1/3, 0 opportunities — no batch to apply it to) | **No approval issues opened or closed** — issue #68 remains open since Nov 25, now 27 calendar days / 17 report-sessions | **Supabase mirror sync failed for the 19th consecutive session** | **Branch/PR backlog: `sa-main` has not advanced since PR #62 merged 2026-11-24 — now 28 calendar days, 14 open superseding PRs (#70–#89).** This session built on top of PR #89's branch (the latest, fully-consolidating Nov 24–Dec 21 chain) and added today's report; per the harness's "push to no other branch without explicit permission" constraint, this session did not push to or merge against `sa-main` directly. **See GitHub issue #90 (today's separate 72h review) for the full inventory and the exact `gh pr merge 89` command — this remains the single most consequential open item for Malik.**
 
 ---
 
 ## ⚠️ Operational Notes
 
-**1. `scripts/prices.sh` remains blocked — 79th consecutive session, unchanged cause.** `curl: (22) ... 403` on both `query1.finance.yahoo.com` and `stooq.com`, confirmed via the agent-proxy diagnostic (`connect_rejected`, `/root/.ccr/README.md`) as this session's network allowlist excluding both hosts. Environment-policy setting, outside this session's control.
+**1. `scripts/prices.sh` remains blocked — 80th consecutive session, unchanged cause.** `curl: (22) ... 403` on both `query1.finance.yahoo.com` and `stooq.com`, confirmed via the agent-proxy diagnostic (`connect_rejected`, `/root/.ccr/README.md`) as this session's network allowlist excluding both hosts. Environment-policy setting, outside this session's control. Re-confirmed directly this session (not just carried forward): identical 403/`connect_rejected` on both hosts.
 
-**2. Broad indices gained a fresh, single-sourced Dec 18 close.** InvestingLive: S&P 500 closed **7,300.19 (+1.44%)**, Dow **49,575.19 (+1.23%)**, Nasdaq **+1.92%** (no index level given in the source), the third straight day of gains and VIX's lowest close since Oct 29. Single-sourced (Note on Cross-Source Price Divergence below); superior to the Dec 16 carry used in the Dec 18 report, but still not a Dec 21 print.
+**2. No Dec 22 (today's) price confirmed for any of the 18 tickers, and no fresher broad-index print either.** Dedicated sector-grouped WebSearch passes (AI Compute, Semiconductors, Energy for AI, Defense AI) plus two targeted macro/index passes returned only undated, wrong-year, or stale figures already superseded by anchors on record. One implausible candidate explicitly excluded per the standing format-024 Stale-Data Mislabel Cross-Check: an AMD "$552.90, Wednesday Nov 11" figure (Nasdaq-sourced) implies a ≈+33% move versus the existing confirmed Dec 15 $415.79 anchor with no corroborating news of that scale — excluded as a probable stale/mislabeled figure, not adopted. A "S&P 500 ... closing at 7,404" figure (TheStreet Pro) is dated Dec 2 in-source — older than the existing Dec 18 $7,300.19 anchor — also not adopted.
 
-**3. No Dec 21 (today's) price confirmed for any of the 18 tickers.** Dedicated sector-grouped searches (AI Compute, Semiconductors, Energy for AI, Defense AI) returned only undated, wrong-year, or stale (Dec 3–14) figures already superseded by anchors already on record from the Dec 18 report — no ticker surfaced a genuinely Dec 18-21-dated close beyond what was already adopted. Two illustrative near-misses, neither adopted: a TSM "$358.41, Friday Dec 4" figure (journalarta.com, single-sourced, older than the existing confirmed Dec 14 $323.20 anchor) and an LRCX "$210.94, Dec 3" figure (same domain, also older than the existing Dec 4 $196.50 anchor) — both stale relative to anchors already on record, so neither changes any ticker's position.
+**3. format-050 Standing-Anchor Retroactive Year-Tag Audit — RESOLVED, DISCARD.** Report 3/3 (today): 0 applications (no resurfaced figure matched an already-adopted standing anchor by ticker/date/price this session). 3-report average CS 75.49 vs. baseline 75.49 (delta 0.00) = DISCARD per this project's exact-zero-delta precedent. Across its run the rule made one genuine, consequential catch (VST's mislabeled "Dec 15, 2025" anchor, report 1/3) but — per the now-familiar pattern across 20+ consecutive experiments — AC/CV saturation at 100/100 means CS cannot move within a 3-report window regardless of firing quality. Reverted in methodology.md; the VST correction already applied is not retroactively undone.
 
-**4. format-050 Standing-Anchor Retroactive Year-Tag Audit — report 2/3: 0 applications.** This session's WebSearch passes did resurface one already-known standing figure — NVIDIA's board CEO-transition announcement (Jensen Huang's resignation) — but it is the same confirmed Nov 12 event already on record, not a new candidate matching a standing anchor with a conflicting year tag, so it does not qualify as a format-050 application. No other resurfaced figure matched an existing standing anchor by ticker/date/price this session.
+**4. format-051 Broad-Index Beta-Adjusted Proxy Scoring Protocol — ACTIVATED same day.** First attempt in this project's history to address the chronic PENDING problem via the *asset* axis (using a confirmed broad-index move as a directional proxy for an unconfirmable ticker) rather than the *time* axis already tried and discarded five times (format-032/033/035/036/037). Report 1/3 (today): 0 opportunities, since today's own scoring batch doesn't exist (Note 6). See Loop 2 section for the full rule text.
 
 **5. No new format-022 (HIGH-Dispute-Severity Signal Hold) interventions today.** VST's hold (re-engaged Dec 18) and CEG's lift (also Dec 18) both continue unchanged — no fresher dispute-severity-changing data was found for either ticker this session. LMT's hold continues unchanged (still single-sourced/HIGH).
 
-**6. Dec 14 signal batch: 0/18 evaluable.** 5th trading session after 2026-12-14 (Mon) is Dec 21 (today), via Dec 15(Tue)/16(Wed)/17(Thu)/18(Fri)/21(Mon). No confirmed Dec 21 price was found for any of the 18 tickers (Note 3). **Result: 0 correct / 0 incorrect / 1 NULL (OKLO) / 17 PENDING. AS unchanged at 38.74% (435/1123).**
+**6. No Dec 15 signal batch to score — 3rd scheduler gap this month.** 5th trading session after 2026-12-15 would be today, 2026-12-22 (via Dec 16/17/18/21/22) — but no report was ever published for 2026-12-15 itself (after the earlier Dec 9/10 gap), so there is no signal batch to score this cycle. This is a scheduler/trigger-infrastructure gap, distinct from the chronic price blackout, and was already flagged in Malik's own issue #84 (Dec 16) and today's issue #90. **Result: 0/18 evaluable, trivially, not scored as PENDING.** AS unchanged at 38.74% (435/1123).
 
-**7. Supabase mirror sync failed for the 18th consecutive session.** `mcp__Supabase__get_project` reports project `tjaqenludemumniqhwva` as `ACTIVE_HEALTHY`; `mcp__Supabase__list_tables` again fails with `Connection terminated due to connection timeout` — identical symptom to the prior 17 sessions. Git remains the authoritative record.
+**7. Supabase mirror sync failed for the 19th consecutive session.** `mcp__Supabase__get_project` reports project `tjaqenludemumniqhwva` as `ACTIVE_HEALTHY`; `mcp__Supabase__list_tables` again fails with `Connection terminated due to connection timeout` — identical symptom to the prior 18 sessions. Git remains the authoritative record.
 
-**8. Branch/PR backlog — now 31 calendar days, the longest gap in this project's history.** `sa-main` has not advanced since the Nov 20 merge of PR #62. 13 open, superseding PRs (#70 through #87) sit unmerged on GitHub, each one a clean, mergeable, CI-passing fast-forward of the one before it; PR #87 (Dec 18) is `mergeable: true` / `mergeable_state: clean` against `sa-main` as of this session. This is an unbroken 23-session pattern (every report since Dec 1 has flagged it) of a human merge decision that has not yet been made. This session continues that practice: it did not push to or merge against `sa-main`, consistent with the harness's branch policy, and instead built on top of the latest open PR's branch. See Alerts for the explicit ask.
+**8. Branch/PR backlog — now 28 calendar days since PR #62 merged (2026-11-24), the longest gap in this project's history.** 14 open, clean, mergeable PRs (#70–#89) sit stacked on GitHub, each superseding the one before it. A separate automated "72h review" routine (issue #90, filed earlier today) independently reached the same diagnosis and gives Malik the exact merge command (`gh pr merge 89 --squash`). This session continues the unbroken practice since Dec 1: it did not push to or merge against `sa-main`, and built on top of the latest open PR's branch (#89) instead.
 
-**9. Approval inbox.** `needs-approval`: issue #68 (Coverage Score sub-layer-credit question, opened Nov 25) remains the sole open item, now 26 calendar days / 16 report-sessions unresolved, left untouched per protocol. `approved`: empty. No approvals opened or closed this session.
+**9. Approval inbox.** `needs-approval`: issue #68 (Coverage Score sub-layer-credit question, opened Nov 25) remains the sole open item, now 27 calendar days / 17 report-sessions unresolved, left untouched per protocol. `approved`: empty. No approvals opened or closed this session.
 
 ---
 
@@ -30,48 +30,25 @@
 
 | Metric | Level | Note |
 |--------|-------|------|
-| S&P 500 | Dec 18: **7,300.19, +1.44%** (single-sourced, InvestingLive) | Fresher than the Dec 16 carry; no Dec 19-21 print found. |
-| Nasdaq Composite | Dec 18: **+1.92%** (level not given by source) | Third straight session of gains; moved back out of correction territory per market commentary. |
-| Dow Jones | Dec 18: **49,575.19, +1.23%** (single-sourced) | Fresher than the Dec 16 carry. |
-| VIX | Dec 18: lowest close since Oct 29 (exact level not given by source) | Directional only — no settled figure found. |
-| DXY | Carried: ≈105.67 (Dec 10) | No fresher print found; now 7 sessions stale. |
+| S&P 500 | Dec 18: **7,300.19, +1.44%** (single-sourced, InvestingLive) | No fresher print found; now 4 sessions stale. |
+| Nasdaq Composite | Dec 18: **+1.92%** (level not given by source) | No fresher print found. |
+| Dow Jones | Dec 18: **49,575.19, +1.23%** (single-sourced) | No fresher print found. |
+| VIX | Dec 18: lowest close since Oct 29 (exact level not given by source) | No fresher print found. |
+| DXY | Carried: ≈105.67 (Dec 10) | No fresher print found; now 8 sessions stale. |
 | US 10Y Yield | Carried: Dec 11, ≈4.90% | No fresher print found. |
 | WTI / Brent Crude | Carried: Dec 14, WTI $77.52/bbl, Brent $84.78/bbl | No fresher settlement found. |
 | FOMC | Hiked 25bp Dec 9 to 4.00-4.25% (unanimous, Chair Warsh) — unchanged | Next meeting Jan 27, 2027. |
-| Earnings calendar | No new confirmed filings found this session for any of the 18 tickers | Micron's Dec 17 beat-and-raise (confirmed Dec 18 report) remains the most recent fundamentals catalyst, positive read-through for AMAT/LRCX. |
+| Earnings calendar | No new confirmed filings found this session for any of the 18 tickers | Micron's Dec 17 beat-and-raise remains the most recent fundamentals catalyst, positive read-through for AMAT/LRCX. |
 
-**Macro summary:** The broad market extended its relief rally into a third straight session through Dec 18 (S&P +1.44%, Dow +1.23%, Nasdaq +1.92%, VIX at a near-2-month low) — single-sourced but directionally corroborated by multiple market-wrap headlines ("best three-day run since April 2025"). No Dec 19-21 print surfaced. Regime: a genuine multi-day relief rally inside an otherwise correction-dominated December, not yet confirmed to have extended into today's session.
+**Macro summary:** No fresher confirmed print than Dec 18's single-sourced relief-rally close (S&P +1.44%, Dow +1.23%, Nasdaq +1.92%). Regime: unresolved whether the 3-day relief rally extended into this week; still a correction-dominated December on the balance of evidence available.
 
 ---
 
-## Dec 14 Signal Batch Scoring (5 Trading Days)
+## Dec 15 Signal Batch — No Report Exists (0/18 Evaluable)
 
-5th trading session after 2026-12-14 (Monday): Dec 15, 16, 17, 18, **Dec 21 (today)**. No confirmed Dec 21 price was found for any of the 18 tickers (Note 3/6) — the freshest confirmed prints top out at Dec 14-18 for the broad indices only, none at the exact Dec 21 scoring date for any individual ticker.
+5th trading session after 2026-12-15 (Tuesday) is today, 2026-12-22, via Dec 16(Wed)/17(Thu)/18(Fri)/21(Mon)/22(Tue). **No report was ever published for 2026-12-15** (3rd scheduler gap this month, after Dec 9/10) — there is no signal batch to score. Not counted as PENDING; simply unscored, consistent with how the Dec 9/10 gap was handled on 2026-12-16/17.
 
-| # | Ticker | Signal (Dec 14, as published) | Base (Dec 14, exact-date) | Dec 21 read | Verdict |
-|---|--------|--------|----------------|-----------------|---------|
-| 1 | NVDA | WATCH | No confirmed Dec 14 print (best: Dec 11 $127.53) | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 2 | AMD | WATCH | No confirmed Dec 14 print | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 3 | GOOGL | AVOID | No confirmed Dec 14 print | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 4 | MSFT | WATCH | No confirmed Dec 14 print | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 5 | META | WATCH | No confirmed Dec 14 print | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 6 | TSM | WATCH | Confirmed $323.20 (Note 3, Dec 18 report) | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 7 | ASML | WATCH | Confirmed $1,271.57 (Dec 18 report) | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 8 | AMAT | WATCH | No confirmed Dec 14 print | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 9 | LRCX | WATCH | No confirmed Dec 14 print (best: Dec 4 $196.50) | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 10 | VST | WATCH (format-022 hold; underlying ACCUMULATE) | Corrected $127.60, Dec 14 (Dec 18 report) | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 11 | CEG | ACCUMULATE (format-022 hold lifted Dec 18) | No confirmed Dec 14 print | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 12 | OKLO | SPECULATIVE | — | — | ⬜ **NULL** (risk classification, no directional call) |
-| 13 | NRG | AVOID | No confirmed Dec 14 print | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 14 | SMR | AVOID | No confirmed Dec 14 print (chronic dispute) | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 15 | PLTR | WATCH | No confirmed Dec 14 print | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 16 | BAH | WATCH | Confirmed $107.48, Dec 11 (Dec 18 report) | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 17 | LMT | WATCH (format-022 hold; underlying ACCUMULATE) | No confirmed Dec 14 print | No confirmed Dec 21 print | ⬜ **PENDING** |
-| 18 | RTX | WATCH | Confirmed $206.04, Dec 11 (Dec 18 report) | No confirmed Dec 21 print | ⬜ **PENDING** |
-
-**Result: 0 correct / 0 incorrect / 1 NULL (OKLO) / 17 PENDING = 0/18 decisive (0%).** The forward side (a confirmed Dec 21 print) is the blocking constraint across the board.
-
-**AS: 38.74% → 38.74%** (435/1123; unchanged — zero decisive scores added today).
+**AS: 38.74% → 38.74%** (435/1123; unchanged — no batch available this cycle).
 
 ---
 
@@ -81,8 +58,8 @@
 
 | Ticker | Signal | Price (best confirmed) | Technical Note | Dispute Severity |
 |--------|--------|------|-----------------|-------------------|
-| NVDA | WATCH (unchanged) | No fresher print; best anchor remains **Dec 15 $119.22 (-3.59%)** | 19-month/52-week low, ≈50% off record high; board CEO-transition filing (Nov 12) stands, no fresh development confirmed this session | MEDIUM — chain-confirmed |
-| AMD | WATCH (unchanged) | No fresher print; best anchor remains **Dec 15 $415.79 (+1.78%)** | No new catalyst found | HIGH — single-sourced |
+| NVDA | WATCH (unchanged) | No fresher print; best anchor remains **Dec 15 $119.22 (-3.59%)** | No new catalyst found | MEDIUM — chain-confirmed |
+| AMD | WATCH (unchanged) | No fresher print; best anchor remains **Dec 15 $415.79 (+1.78%)** | A "$552.90, Nov 11" candidate found this session excluded as implausible/stale (Note 2) | HIGH — single-sourced |
 | GOOGL | AVOID (unchanged) | No fresher print; best anchor remains **Dec 14 ≈$270.77** (informal) | No new catalyst found | HIGH — single/informal source |
 | MSFT | WATCH (unchanged) | No fresher print; best anchor remains **Dec 11 $439.91 (-0.38%)** | No new catalyst found | MEDIUM — single confirmed "close"-labeled source |
 | META | WATCH (unchanged) | No fresher print; best anchor remains **Dec 11 $687.34 (+5.85%)** | No new catalyst found | MEDIUM — 2-source agreement on the underlying Dec 11 print |
@@ -95,25 +72,25 @@
 | MSFT | Hold; strong confirmed underlying fundamentals | AI-regulatory-scrutiny risk | Q1 FY2027 already reported (beat-and-raise) | Medium (1-3mo) |
 | META | Hold; no new entries | AI capex/ROI skepticism persists | Q3 2026 already reported (Oct 21) | Short (1-2w) |
 
-**Sector news:** No fresher ticker-level data found this session; the broad market's Dec 18 relief rally (Note 2) is a tailwind not yet attributable to any individual AI Compute ticker's confirmed price. Aschenbrenner alignment: **STRONG ★★★★☆ (held)**.
+**Sector news:** No fresher ticker-level data found this session. Aschenbrenner alignment: **STRONG ★★★★☆ (held)**.
 
 ### Semiconductors
 
 | Ticker | Signal | Price (best confirmed) | Technical Note | Dispute Severity |
 |--------|--------|------|-----------------|-------------------|
-| TSM | WATCH (unchanged) | No fresher print; best anchor remains **Dec 14 $323.20 (-2.35%)** | A Dec 4 $358.41 candidate found this session is older than the existing anchor, not adopted (Note 3) | MEDIUM — chain-confirmed |
+| TSM | WATCH (unchanged) | No fresher print; best anchor remains **Dec 14 $323.20 (-2.35%)** | No new catalyst found | MEDIUM — chain-confirmed |
 | ASML | WATCH (unchanged) | No fresher print; best anchor remains **Dec 14 $1,271.57 (-3.16%)** | No new catalyst found | MEDIUM — chain-confirmed |
 | AMAT | WATCH (unchanged) | No fresher print; best anchor remains **Dec 10 $299.54 (-8.1%)** | Micron's confirmed beat-and-raise remains a positive read-through, not yet reflected in price | HIGH — single-sourced |
-| LRCX | WATCH (unchanged) | No fresher print; best anchor remains **Dec 4 $196.50 (-6.8%)**, now 13 sessions stale | A Dec 3 $210.94 candidate found this session is older than the existing anchor, not adopted (Note 3) | MEDIUM — 2-source agreement on the Dec 4 close itself, though stale |
+| LRCX | WATCH (unchanged) | No fresher print; best anchor remains **Dec 4 $196.50 (-6.8%)**, now 14 sessions stale | No new catalyst found | MEDIUM — 2-source agreement on the Dec 4 close itself, though stale |
 
 | Ticker | Entry/Exit Zone | Risk Factor | Catalyst | Timeframe |
 |--------|-------------------|--------------|----------|-----------|
 | TSM | No new entries; hold | AI-sector-wide selloff beta; 2nm ramp margin drag | Q4 2026 earnings mid-Jan 2027 | Short (1-2w) |
 | ASML | No new entries; chronic data gap | China revenue step-down | Already reported (Q3 2026, Oct 14) | Medium (1-3mo) |
-| AMAT | No new entries; underlying view intact | Market still digesting a sharp Dec 10 drawdown against confirmed fundamentals strength | Micron's confirmed Dec 17 beat-and-raise, direct read-through | Short-to-medium |
-| LRCX | No new entries; underlying contrarian-value thesis unchanged | $25B buyback partially offsets confirmed Dec 4 drop; now 13 sessions stale | Micron's confirmed Dec 17 beat-and-raise, direct read-through | Short-to-medium |
+| AMAT | No new entries; underlying view intact | Market still digesting a sharp Dec 10 drawdown against confirmed fundamentals strength | Micron's confirmed Dec 17 beat-and-raise | Short-to-medium |
+| LRCX | No new entries; underlying contrarian-value thesis unchanged | $25B buyback partially offsets confirmed Dec 4 drop; now 14 sessions stale | Micron's confirmed Dec 17 beat-and-raise | Short-to-medium |
 
-**Sector news:** No fresher ticker-level data found this session; both TSM and LRCX candidates surfaced today were older than anchors already on record, so no change. Aschenbrenner alignment: **STRONG ★★★★☆ (held)**.
+**Sector news:** No fresher ticker-level data found this session. Aschenbrenner alignment: **STRONG ★★★★☆ (held)**.
 
 ### Energy for AI
 
@@ -133,7 +110,7 @@
 | NRG | No new entries; AVOID thesis intact | Chronic near-zero same-day price coverage | Q3 2026 results confirmed (beat, divestiture, flat guide) | Medium (1-3mo) |
 | SMR | No entry — AVOID thesis intact | Dilution/cash-burn risk; confirmed flagship-customer loss (Romania) | NuScale/Nuclearelectrica Doicești dispute | Long, speculative-to-avoid |
 
-**Sector news:** No new data found this session to change either the VST re-engagement or CEG lift decided on Dec 18; both continue unchanged. Aschenbrenner alignment: **STRONGEST ★★★★★ (held)**.
+**Sector news:** No new data found this session. Aschenbrenner alignment: **STRONGEST ★★★★★ (held)**.
 
 ### Defense AI
 
@@ -157,7 +134,7 @@
 
 ## Sector Relative Strength Ranking (format-003)
 
-Dates remain mismatched across tickers (chronic data constraint) — directional only, unchanged from the Dec 18 report (no fresher per-ticker data found this session).
+Unchanged from the Dec 21 report (no fresher per-ticker data found this session) — directional only, chronic data constraint.
 
 **AI Compute:** 1. AMD (Dec10→Dec15, +2.06%) 2. META (Dec7→Dec11, +5.65%, stale) 3. NVDA (Dec11→Dec15, -6.52%) 4. GOOGL (Dec9→Dec14, -4.17%) 5. MSFT (single point only — N/A)
 **Semiconductors:** 1. TSM (Dec9→Dec14, -5.34%) 2. ASML (Dec11→Dec14, -3.16%) 3. AMAT (Dec2→Dec10, -9.6%, stale) 4. LRCX (single-point anchor — N/A)
@@ -180,7 +157,7 @@ No breakdown flagged with confidence this session — no fresher same-session cr
 
 ## Cross-Source Price Divergence Flag (format-016 standing section)
 
-**MEDIUM:** NVDA (chain-confirmed), MSFT (confirmed single "close" source), META (2-source), TSM (chain-confirmed), ASML (chain-confirmed), LRCX (2-source, stale), CEG (2-source), OKLO (2-source), SMR (2-source), PLTR (2-source). **HIGH:** AMD, GOOGL, AMAT, VST, NRG, BAH, LMT, RTX (single-sourced). Two candidate figures found this session (TSM $358.41 Dec 4, LRCX $210.94 Dec 3) were older than anchors already on record and were not adopted (Note 3). **Broad indices:** MEDIUM for Dec 18 (single-sourced, InvestingLive, Note 2); no print for Dec 19-21.
+**MEDIUM:** NVDA (chain-confirmed), MSFT (confirmed single "close" source), META (2-source), TSM (chain-confirmed), ASML (chain-confirmed), LRCX (2-source, stale), CEG (2-source), OKLO (2-source), SMR (2-source), PLTR (2-source). **HIGH:** AMD, GOOGL, AMAT, VST, NRG, BAH, LMT, RTX (single-sourced). One candidate figure found this session (AMD $552.90 "Nov 11") was excluded as implausible/stale (Note 2), not adopted. **Broad indices:** MEDIUM for Dec 18 (single-sourced, InvestingLive); no print for Dec 19-22.
 
 ---
 
@@ -196,7 +173,7 @@ No breakdown flagged with confidence this session — no fresher same-session cr
 |-------------|-------|------------------|
 | AI Compute ↔ Semiconductors | No fresher same-session data for either sector this session | No rotation signal available |
 | Energy for AI ↔ Defense AI | Both sectors quiet this session (no new data) | No fundamental rotation signal |
-| Broad market | Freshest confirmed close now Dec 18's single-sourced relief-rally print (Note 2); no Dec 19-21 print found | Watch for confirmation of whether the chip-led rally sustains into this week |
+| Broad market | Freshest confirmed close remains Dec 18's single-sourced relief-rally print; no Dec 19-22 print found | Watch for confirmation of whether the chip-led rally sustained into this week |
 
 ---
 
@@ -211,11 +188,11 @@ No breakdown flagged with confidence this session — no fresher same-session cr
 
 ## Alerts
 
-- **`sa-main` has not merged in 31 calendar days (since PR #62 on Nov 20)** — 13 open, clean, CI-passing PRs (#70–#87) sit stacked on GitHub, each superseding the last. This is now the project's most consequential open item and needs a human merge decision; this session's tooling cannot resolve it (see Operational Note 8).
-- **`scripts/prices.sh` has been blocked for 79 consecutive sessions** on a network-egress policy this session cannot change (Operational Note 1) — the root cause of the chronic exact-date price blackout driving CS's month-long plateau at 75.49.
-- **Issue #68 (Coverage Score sub-layer-credit question) has been open 26 days / 16 report-sessions without a decision.**
-- No signal changes today — all 18 tickers unchanged from Dec 18.
-- Broad market gained a fresh (single-sourced) Dec 18 close showing a third straight relief-rally session (Note 2); not yet corroborated by a second source or extended into Dec 19-21.
+- **`sa-main` has not merged in 28 calendar days (since PR #62 merged Nov 24)** — 14 open, clean, CI-passing PRs (#70–#89) sit stacked on GitHub. A separate "72h review" routine (issue #90, filed today) gives Malik the exact merge command. This is the project's most consequential open item; this session's tooling cannot resolve it (Operational Note 8).
+- **`scripts/prices.sh` has been blocked for 80 consecutive sessions** on a network-egress policy this session cannot change (Operational Note 1) — the root cause of the chronic exact-date price blackout driving CS's month-long plateau at 75.49.
+- **Issue #68 (Coverage Score sub-layer-credit question) has been open 27 days / 17 report-sessions without a decision.**
+- **A 3rd scheduler gap occurred this month (Dec 15, after Dec 9/10)** — worth checking the Loop 1 trigger/cron configuration directly (Operational Note 6; also flagged in issue #90).
+- No signal changes today — all 18 tickers unchanged from Dec 21.
 
 ---
 
@@ -231,27 +208,29 @@ No breakdown flagged with confidence this session — no fresher same-session cr
 ## Loop 2 — Auto-Research
 
 ### Approval Inbox
-Checked `needs-approval` and `approved` labels via `gh api` REST at session start: `needs-approval` has 1 open item (issue #68, opened 2026-11-25) — left untouched per protocol, now 26 calendar days / 16 report-sessions unresolved. `approved` is empty. No approvals opened or closed this session.
+Checked `needs-approval` and `approved` labels via `gh api` REST at session start: `needs-approval` has 1 open item (issue #68, opened 2026-11-25) — left untouched per protocol, now 27 calendar days / 17 report-sessions unresolved. `approved` is empty. No approvals opened or closed this session.
 
-### format-050 Standing-Anchor Retroactive Year-Tag Audit — Report 2/3
-Rule: whenever a WebSearch result resurfaces a source page/figure matching an already-adopted standing anchor (same ticker, date, and price) and that source exposes an explicit year tag, cross-check it against the expected year even though the anchor is already in use. **0 applications this session** — no resurfaced figure matched an existing standing anchor by ticker/date/price (the one resurfaced NVDA item, the board's CEO-transition announcement, is the same confirmed Nov 12 event already on record, not a new year-tag-conflicting candidate). Baseline CS 75.49 (the 2026-12-18 CS). 1 more report needed; expected resolution ~2026-12-22 or the next report session.
+### format-050 Standing-Anchor Retroactive Year-Tag Audit — RESOLVED, DISCARD
+Report 3/3 (today): 0 applications (no resurfaced figure matched an existing standing anchor by ticker/date/price this session). 3-report average CS 75.49 vs. baseline 75.49 (delta 0.00) = **DISCARD** per this project's exact-zero-delta precedent (format-015, format-023, format-034, format-038, format-040, format-041, format-044, format-048, format-049). Reverted in methodology.md. The one genuine catch made while active (VST's mislabeled "Dec 15, 2025" standing anchor, report 1/3) is not retroactively undone.
+
+### format-051 Broad-Index Beta-Adjusted Proxy Scoring Protocol — ACTIVATED
+Signal-logic/scoring-methodology experiment, pre-approved by Malik 2026-08-20 (auto-evolve, no fresh approval needed). Motivated by the structural pattern across every discard since format-030: AS has been pinned at 38.74% (435/1123) since Nov 20 because the 5-trading-day lookback essentially never confirms an exact-date per-ticker close during the `scripts/prices.sh` blackout — but confirmed broad-index closes (S&P 500/Nasdaq/Dow) have surfaced on a same/near-exact-date basis more often than individual tickers this period (e.g., Dec 18, Dec 14). Every prior fix attempt (format-032/033 near-date substitution, format-035 extended lookback, format-036 intraday snapshot, format-037 aggregate window) worked the *time* axis of the missing-print problem; none has tried the *asset* axis. **Rule:** when a ticker's own exact-date price cannot be confirmed for 5-day-lookback scoring, but a confirmed broad-index close is available for the scoring date (within ±1 trading day) and that index move exceeds ±0.5% (a flat index gives no usable directional read), AND the ticker's sector shows no same-session divergence flag under the standing format-013 Correlation Breakdown mechanism, score the signal correct/incorrect against the index's direction as a proxy for the ticker's own realized move. Every such application is logged distinctly as "(index-proxy)" in the scoring table, kept fully auditable and reversible on DISCARD. Runs as a standard 3-report KEEP/DISCARD against baseline_cs=75.49 (today's CS). Report 1/3 (today): **0 opportunities** — today's own 5-day-lookback batch doesn't exist (Note 6), so there is nothing yet to apply the rule to.
 
 ### Signal Changes Summary
-**0 signal changes today.** All 18 tickers unchanged from the Dec 18 report. No discretionary signal changes.
+**0 signal changes today.** All 18 tickers unchanged from the Dec 21 report. No discretionary signal changes.
 
 ### Data-Quality Notes
-1. `scripts/prices.sh` remains blocked (79th consecutive session, Note 1).
-2. Broad indices gained a fresh, single-sourced Dec 18 close (Note 2).
-3. No Dec 21 price confirmed for any of the 18 tickers; two candidate figures found were older than anchors already on record and not adopted (Note 3).
-4. format-050 report 2/3: 0 applications (Note 4).
-5. No format-022 interventions today; VST hold and CEG lift both continue unchanged (Note 5).
-6. Dec 14 signal batch scored 0/18 decisive (Note 6).
-7. Supabase mirror sync failed for the 18th consecutive session (Note 7).
-8. Branch backlog: `sa-main` has not advanced in 31 calendar days; this session's branch continues to carry the full unmerged chain forward (Note 8).
-9. Approval issue #68 remains open and unresolved since Nov 25 — now 16 report-sessions with no human decision (Note 9).
+1. `scripts/prices.sh` remains blocked (80th consecutive session, Note 1).
+2. No Dec 22 price confirmed for any of the 18 tickers or broad indices; one implausible AMD candidate excluded (Note 2).
+3. format-050 resolved DISCARD (Note 3); format-051 activated (Note 4).
+4. No format-022 interventions today; VST hold and CEG lift both continue unchanged (Note 5).
+5. No Dec 15 signal batch exists to score — 3rd scheduler gap this month (Note 6).
+6. Supabase mirror sync failed for the 19th consecutive session (Note 7).
+7. Branch backlog: `sa-main` has not advanced in 28 calendar days; this session's branch continues to carry the full unmerged chain forward (Note 8).
+8. Approval issue #68 remains open and unresolved since Nov 25 — now 17 report-sessions with no human decision (Note 9).
 
 ### Supabase Mirror
-Sync attempted via `mcp__Supabase__get_project` + `mcp__Supabase__list_tables` against project `tjaqenludemumniqhwva`: project reports `status: ACTIVE_HEALTHY`, but `list_tables` again fails with `Connection terminated due to connection timeout` — same symptom as the prior 17 sessions, now the 18th consecutive sync failure overall. Git remains the authoritative record.
+Sync attempted via `mcp__Supabase__get_project` + `mcp__Supabase__list_tables` against project `tjaqenludemumniqhwva`: project reports `status: ACTIVE_HEALTHY`, but `list_tables` again fails with `Connection terminated due to connection timeout` — same symptom as the prior 18 sessions, now the 19th consecutive sync failure overall. Git remains the authoritative record.
 
 ### state.json
-Updated: `active_experiment: format-050`, `active_experiment_name: "Standing-Anchor Retroactive Year-Tag Audit"`, `experiment_start_date: 2026-12-18`, `reports_scored: 2`, `baseline_cs: 75.49`, `awaiting_approval: true`, `awaiting_approval_since: 2026-11-25`, `approval_issue: 68`, `queued_experiment: null`, `last_report_date: 2026-12-21`, `last_scored_date: 2026-12-21`, `last_cs: 75.49`, `last_as: 38.74`, `updated_by: "loop1+loop2"`.
+Updated: `active_experiment: format-051`, `active_experiment_name: "Broad-Index Beta-Adjusted Proxy Scoring Protocol"`, `experiment_start_date: 2026-12-22`, `reports_scored: 1`, `baseline_cs: 75.49`, `awaiting_approval: true`, `awaiting_approval_since: 2026-11-25`, `approval_issue: 68`, `queued_experiment: null`, `last_report_date: 2026-12-22`, `last_scored_date: 2026-12-22`, `last_cs: 75.49`, `last_as: 38.74`, `updated_by: "loop1+loop2"`.

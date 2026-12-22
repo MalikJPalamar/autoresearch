@@ -922,39 +922,54 @@ correction already made while it was active are not retroactively
 undone, consistent with how prior real-but-insufficient fires
 (format-019/028/029/031/032/033) were treated on their own DISCARDs.
 
-### Standing-Anchor Retroactive Year-Tag Audit (format-050, ACTIVE since 2026-12-18, report 1/3)
+### Standing-Anchor Retroactive Year-Tag Audit (format-050) — DISCARDED 2026-12-22
 
-3-report KEEP/DISCARD against baseline CS 75.49 (the 2026-12-18 CS),
-reverted on DISCARD. Signal-logic/data-source-confirmation experiment,
-pre-approved by Malik 2026-08-20 (auto-evolve, no fresh approval
-needed). Directly motivated by format-049's final, most consequential
-catch (see its DISCARD entry above): VST's 2026-12-16 standing anchor
-("Dec 15, $168.25," used to lift the format-022 hold) was independently
-confirmed by two sources (Benzinga and MarketScreener, both explicitly
-dated "2025" in their own page text) to be a year-tag mislabel,
-undetected by format-049 because that rule only screens new candidates
-before adoption, never anchors already carried forward in later
-reports. Rule: whenever a WebSearch result resurfaces a source
-page/figure matching an already-adopted *standing* anchor (same
-ticker, date, and price) and that source exposes an explicit year tag,
-cross-check it against the expected year even though the anchor is
-already in use. On a mismatch: flag it prominently in that day's
-report, do **not** silently edit past report files (consistent with
-this project's no-retroactive-rewrite policy), and treat the standing
-anchor as suspect going forward, falling back to the next-best
-independently-dated figure. Any signal-level consequence (e.g. a
-format-022 hold mechanically re-engaging once a corrected dispute
-severity is restored to HIGH) is applied in the current day's report,
-not by editing history. Effective starting the 2026-12-18 report.
-Report 1/3 (Dec 18): 1 application — VST's Dec 16 anchor, confirmed
-mislabeled and corrected to a genuinely 2026-dated Dec 14 $127.60
-figure; format-022 hold re-engaged on VST the same day.
-Report 2/3 (Dec 21): 0 applications — no resurfaced figure matched an
-already-adopted standing anchor by ticker/date/price this session (the
-one resurfaced NVDA item, the board's CEO-transition announcement, is
-the same confirmed Nov 12 event already on record, not a new
-year-tag-conflicting candidate). 1 more report needed; expected
-resolution ~2026-12-22 or the next report session.
+format-050 ran its full 3-report evaluation (2026-12-18 → 2026-12-22)
+and was DISCARDED: 3-report average CS 75.49 vs. baseline 75.49 (delta
+0.00). Per this project's exact-zero-delta precedent (format-015,
+format-023, format-034, format-038, format-040, format-041,
+format-044, format-048, format-049), reverted per the auto-evolve
+rule. The rule made one genuine, consequential catch across its run —
+VST's mislabeled "Dec 15, 2025" standing anchor, caught report 1/3
+(Dec 18), corrected to a genuinely 2026-dated Dec 14 $127.60 figure
+with the format-022 hold mechanically re-engaged the same day — but
+reports 2/3 (Dec 21) and 3/3 (Dec 22) found zero further applications,
+and even the one genuine catch could not move CS given AC/CV
+saturation at 100/100 since format-005 (Jun 22). See the 2026-12-22
+changelog entry for detail. This section is reverted to its
+pre-2026-12-18 form (no standing-anchor retroactive year-tag audit
+rule); the VST correction already applied while it was active is not
+retroactively undone.
+
+### Broad-Index Beta-Adjusted Proxy Scoring Protocol (format-051, ACTIVE since 2026-12-22, report 1/3)
+
+3-report KEEP/DISCARD against baseline CS 75.49 (today's CS), reverted
+on DISCARD. Signal-logic/scoring-methodology experiment, pre-approved
+by Malik 2026-08-20 (auto-evolve, no fresh approval needed). Motivated
+by the structural pattern across every discard since format-030: AS
+has been pinned at 38.74% (435/1123) since 2026-11-20 because the
+5-trading-day lookback essentially never confirms an exact-date
+per-ticker close during the `scripts/prices.sh` blackout — but
+confirmed broad-index closes (S&P 500/Nasdaq/Dow) have surfaced on a
+same/near-exact-date basis more often than individual tickers this
+period (e.g. Dec 18, Dec 14). Every prior fix attempt (format-032/033
+near-date substitution, format-035 extended lookback, format-036
+intraday snapshot, format-037 aggregate window) worked the *time* axis
+of the missing-print problem; none has tried the *asset* axis. Rule:
+when a ticker's own exact-date price cannot be confirmed for
+5-day-lookback scoring, but a confirmed broad-index close is available
+for the scoring date (within ±1 trading day) and that index move
+exceeds ±0.5% (a flat index gives no usable directional read), AND the
+ticker's sector shows no same-session divergence flag under the
+standing format-013 Correlation Breakdown mechanism, score the signal
+correct/incorrect against the index's direction as a proxy for the
+ticker's own realized move. Every such application is logged distinctly
+as "(index-proxy)" in the scoring table, kept fully auditable and
+reversible on DISCARD — it does not retroactively alter any
+already-scored decision. Effective starting the 2026-12-22 report.
+Report 1/3 (Dec 22): 0 opportunities — today's own 5-day-lookback batch
+doesn't exist (no report was published 2026-12-15), so there is
+nothing yet to apply the rule to.
 
 ---
 
