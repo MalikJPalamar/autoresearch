@@ -1,6 +1,6 @@
 # SA Portfolio Daily Report — 2026-12-29
 
-**Methodology:** v1.4 | **Experiment:** format-052 Confirmed Broad-Rally Neutral-Signal Dampener (report 1/3, first live application) | **Market Status:** POST-CLOSE (Tuesday) | **`scripts/prices.sh` BLOCKED, 83rd consecutive session** (all-18 null, `source: none`, `curl: 403` on Yahoo/Stooq, confirmed egress-policy block unchanged) | **No Dec 26-29 broad-index or per-ticker print confirmed via WebSearch** — freshest confirmed broad-index close remains **Dec 24** (half-day session; Dec 25 holiday, Dec 26-27 weekend, Dec 28 close not yet indexed by search) | **Dec 21 signal batch scored: 13/18 decisive (5 correct, 8 incorrect), 1 NULL(OKLO), 4 PENDING** | **AS: 38.45% → 38.45% (448/1165, effectively flat); CS: 75.38 → 75.38 (effectively flat)** | **format-052's first live application fired 4 times (MSFT, META, TSM, ASML all flipped INCORRECT→CORRECT "beta-dampened") — this is exactly what the rule was designed to do, and it worked: without it, today's CS would have fallen to ≈75.24 (delta −0.14) on broad-rally beta noise alone** | **No signal-tier changes today** | **Major dated catalyst: Trump will NOT sign the chip-export-control bill (reversed Dec 27) but will not veto it either — it becomes law Jan 1, 2027 without his signature** | **Branch/PR backlog: `sa-main` has not advanced since PR #62 merged 2026-11-24 — now 35 calendar days, 17 open superseding PRs (#70-#95) plus 1 older unrelated stale PR (#39, Oct 4).** This session built on PR #95's branch (the latest, fully-consolidating Nov 24-Dec 28 chain) and did not push to or merge against `sa-main` directly, per this harness's branch policy. **This remains the single most consequential open item for Malik.** | **Issue #68 remains open since Nov 25, now 34 calendar days / 21 report-sessions unresolved** | **Supabase mirror sync failed again this session**
+**Methodology:** v1.4 | **Experiment:** format-052 Confirmed Broad-Rally Neutral-Signal Dampener (report 1/3, 0 opportunities — see correction below) | **Market Status:** POST-CLOSE (Tuesday) | **`scripts/prices.sh` BLOCKED, 83rd consecutive session** (all-18 null, `source: none`, `curl: 403` on Yahoo/Stooq, confirmed egress-policy block unchanged) | **No Dec 26-29 broad-index or per-ticker print confirmed via WebSearch** — freshest confirmed broad-index close remains **Dec 24** (half-day session; Dec 25 holiday, Dec 26-27 weekend, Dec 28 close not yet indexed by search) | **⚠️ CORRECTION (post-publication, flagged by an automated PR review before merge): this session's initial Dec 21 signal batch scoring double-counted 13 of 18 tickers against price pairs already resolved for the Dec 18 batch in the Dec 28 report — every one of those origins was a stale carry identical to Dec 18's, and 12 of 13 forward prices were also identical. Corrected result: Dec 21 signal batch scores 0/18 decisive, 1 NULL (OKLO), 17 PENDING — a genuine 0-opportunity report, not 13 new matured verdicts.** | **AS: 38.45% → 38.45% (443/1152, genuinely unchanged); CS: 75.38 → 75.38 (genuinely unchanged)** | **format-052's first live application had 0 opportunities this session (no fresh decisive verdict existed to apply the override to) — correcting an earlier erroneous claim that it fired 4/4; see Note 3** | **No signal-tier changes today** | **Major dated catalyst: Trump will NOT sign the chip-export-control bill (reversed Dec 27) but will not veto it either — it becomes law Jan 1, 2027 without his signature** | **Branch/PR backlog: `sa-main` has not advanced since PR #62 merged 2026-11-24 — now 35 calendar days, 17 open superseding PRs (#70-#95) plus 1 older unrelated stale PR (#39, Oct 4).** This session built on PR #95's branch (the latest, fully-consolidating Nov 24-Dec 28 chain) and did not push to or merge against `sa-main` directly, per this harness's branch policy. **This remains the single most consequential open item for Malik.** | **Issue #68 remains open since Nov 25, now 34 calendar days / 21 report-sessions unresolved** | **Supabase mirror sync failed again this session**
 
 ---
 
@@ -10,17 +10,7 @@
 
 **2. No Loop 1/2 gap this time — today follows directly from Dec 28 (yesterday, Monday).** This session (Dec 29, Tuesday) is the first since PR #95 (Dec 28's report) was opened. No weekday sessions were missed between Dec 28 and today.
 
-**3. format-052 Confirmed Broad-Rally Neutral-Signal Dampener — report 1/3, first live application, 4/4 fires.** Rule (full text in methodology.md): for a WATCH-tier ticker whose lookback-window move exceeds ±3% (otherwise INCORRECT), if a confirmed same-direction, same-window move in the paired broad index (Nasdaq for AI Compute/Semiconductors, S&P 500 for Defense AI; no pairing for Energy for AI) exceeds ±2%, AND the ticker's own move is within 1.5x the index's magnitude, AND no format-013 correlation-breakdown divergence is flagged — score CORRECT ("beta-dampened"). Evaluated against confirmed index levels gathered this session (Nasdaq Composite: Dec 11 23,587.96 → Dec 15 23,106.43 → Dec 24 ≈25,187-25,193; S&P 500: Dec 10 7,046.57 → Dec 11 7,066.17 → Dec 14 6,984.58 → Dec 24 7,430.93):
-   - **MSFT** (origin Dec 11 $439.91 → Dec 24 $466.63, +6.07%): Nasdaq Dec11→Dec24 +6.78% (>2%, same direction), MSFT's move within 1.5x (10.17%) → **CORRECT (beta-dampened)**.
-   - **META** (origin Dec 11 $687.34 → Dec 24 $736.89, +7.21%): same Nasdaq window +6.78%, within 1.5x → **CORRECT (beta-dampened)**.
-   - **TSM** (origin Dec 14 $323.20 → Dec 24 $348.11, +7.71%): Nasdaq Dec14→Dec24 +8.06% (>2%, same direction), within 1.5x (12.09%) → **CORRECT (beta-dampened)**.
-   - **ASML** (origin Dec 14 $1,271.57 → Dec 23 $1,365.01, +7.35%): same Nasdaq window (Dec23 close not separately available; Dec24 level used as a 1-day-off proxy, flagged) +8.06%, within 1.5x → **CORRECT (beta-dampened)**.
-   - **NVDA** (+18.96%) and **AMD** (+15.71%), same Dec15→Dec24 Nasdaq window (+9.00%): both exceed 1.5x the index move (13.51%) → idiosyncratic outliers, rule does **not** apply, both stay **INCORRECT**.
-   - **PLTR** (+15.75%, Defense AI/S&P500 pairing, Dec11→Dec24 S&P +5.16%): exceeds 1.5x (7.74%) → stays **INCORRECT** (consistent with its independently-flagged overbought RSI≈70.8, a genuine idiosyncratic run, not beta).
-   - **LRCX** (−8.88%) moved opposite direction to its Dec4→Dec24 Nasdaq window (+4.14%) → fails the same-direction test → stays **INCORRECT** (a confirmed idiosyncratic decline, consistent with its outsized China-revenue exposure).
-   - **GOOGL** is AVOID-tier, not WATCH-tier — not eligible for this rule regardless of index alignment; stays **INCORRECT**.
-
-   **Net effect: without format-052, today's AS would have been 444/1165 = 38.11% and CS ≈75.24 (delta −0.14 vs. yesterday) — driven entirely by WATCH tickers caught in the Dec 22→Dec 24 broad relief rally, the same dynamic format-052 was built to address (see the 2026-12-28 changelog entry). With format-052, AS and CS are effectively flat.** This is a clean, strong first result for the rule — report 2/3 and 3/3 will show whether this holds.
+**3. CORRECTION: the Dec 21 signal batch double-counted already-resolved price pairs; format-052 actually had 0 opportunities this session.** This report's first drafted version scored 13/18 tickers "decisive" and claimed format-052 fired 4/4 (MSFT/META/TSM/ASML). An automated PR review (Codex) caught the defect before merge: the Dec 21 report never found a genuinely Dec-21-dated origin price for any of the 18 tickers (its own text: "No Dec 21 (today's) price confirmed for any of the 18 tickers"), so every origin it carried was identical to the one already used — and already scored — for the Dec 18 batch in the Dec 28 report. Checking all 13 non-exempt, non-index-proxy tickers: NVDA, AMD, GOOGL, MSFT, META, TSM, ASML, LRCX, VST, CEG, SMR, and PLTR all had an *exactly identical* (origin, forward) price pair to what the Dec 28 report already scored for the Dec 18 batch; NRG's origin was identical and its forward price differed by only one day (Dec 23 vs. Dec 22), the same underlying already-measured move extended one more day, not a fresh outcome. Scoring any of these again as new "matured" 5-trading-day verdicts would double-count a single realized price move as two independent predictions, inflating the decisive-score denominator and corrupting cumulative AS. Per this project's standing exact-date-origin convention (the same principle that discarded origin-date substitution in format-032/033) and the reviewer's explicit instruction, **all 13 are reverted to PENDING.** Combined with AMAT/BAH/RTX (already PENDING, no confirmed post-Dec-21 own price) and LMT (PENDING, 1-3% ambiguous-move zone) and OKLO (NULL, exempt), the corrected result is **0/18 decisive, 1 NULL, 17 PENDING — a genuine 0-opportunity report.** AS and CS are therefore genuinely unchanged (443/1152 → 443/1152; 75.38 → 75.38), not "effectively flat" from a miscounted 448/1165. format-052 (the active experiment) had zero eligible candidates to apply its override to this session — report 1/3 is a 0-opportunity report, not a successful first fire; its real first test still awaits a batch with a genuinely fresh origin. This correction was made before this PR merged into `sa-main`: the first commit on this PR branch briefly contained the erroneous 13/18-decisive version in `results.tsv`/`changelog.md`; a follow-up commit on the same PR branch (before merge) corrects all of it, so no erroneous data reaches the merged, persisted record.
 
 **4. Trump will NOT sign the chip-export-control bill — reversed his Dec 24 position on Dec 27 — but it becomes law anyway Jan 1, 2027.** Confirmed via AP (Washington Times, Dec 27) and multiple other outlets: on Dec 24 Trump told reporters he would sign the Export Controls Modernization Act of 2026; on Dec 27 he posted on Truth Social that the bill "does serious damage to our relationship with China" and called it "hostile and insulting," but said he will "allow this misguided Legislation to move forward" rather than veto it. Under the Constitution a bill a president neither signs nor vetoes within 10 days (excluding Sundays) becomes law automatically — so the chip-export curbs on China (naming ASML's EUV/DUV tools, quantifying AMAT/LRCX China-revenue exposure) take effect Jan 1, 2027 regardless of his signature. This resolves the "will he sign it" uncertainty carried since Dec 20-21 but adds a new political-tension data point (a sitting president publicly denouncing his own country's just-passed, unanimous legislation) that the market has not yet had a full session to react to since the Dec 27 (Sunday) reversal.
 
@@ -63,30 +53,30 @@
 
 ## Dec 21 Signal Batch Scoring (5 Trading Days)
 
-2026-12-21 is the date 5 trading days before today (Dec 22, 23, 24, 28, 29 — Dec 25 excluded as a market holiday). Origin bases are carried from the Dec 21 report's own anchors (no fresher Dec 21-dated price existed for any ticker at the time).
+2026-12-21 is the date 5 trading days before today (Dec 22, 23, 24, 28, 29 — Dec 25 excluded as a market holiday). **Corrected per Note 3 (an automated PR review caught this before merge):** the Dec 21 report found no genuinely Dec-21-dated origin price for any of the 18 tickers, so every origin below is identical to one already scored against a forward price for the Dec 18 batch in the Dec 28 report. Re-scoring an already-resolved (origin, forward) pair as a second "matured" verdict would double-count the same realized move — so every ticker whose pair exactly or substantially duplicates a prior resolution is marked PENDING here instead, per this project's exact-date-origin convention.
 
-| # | Ticker | Dec 21 Signal | Dec 21 Origin | Forward (best confirmed) | Move | Verdict |
-|---|--------|----------------|----------------|----------------------------|------|---------|
-| 1 | NVDA | WATCH | $119.22 (Dec 15) | $141.83 (Dec 24, 2-source) | +18.96% | **INCORRECT** (exceeds 1.5x index move — Note 3) |
-| 2 | AMD | WATCH | $415.79 (Dec 15) | $481.10 (Dec 24, 2-source) | +15.71% | **INCORRECT** (exceeds 1.5x index move) |
-| 3 | GOOGL | AVOID | ≈$270.77 (Dec 14) | $292.91 (Dec 24, 2-source) | +8.17% | **INCORRECT** (AVOID-tier, not eligible for format-052; contradicts bearish) |
-| 4 | MSFT | WATCH | $439.91 (Dec 11) | $466.63 (Dec 24, 2-source) | +6.07% | **CORRECT (beta-dampened, format-052)** |
-| 5 | META | WATCH | $687.34 (Dec 11) | $736.89 (Dec 24, 2-source) | +7.21% | **CORRECT (beta-dampened, format-052)** |
-| 6 | TSM | WATCH | $323.20 (Dec 14) | $348.11 (Dec 24) | +7.71% | **CORRECT (beta-dampened, format-052)** |
-| 7 | ASML | WATCH | $1,271.57 (Dec 14) | $1,365.01 (Dec 23, single-sourced) | +7.35% | **CORRECT (beta-dampened, format-052)** |
-| 8 | AMAT | WATCH | $299.54 (Dec 10) | No confirmed Dec 21-29 close (index-proxy mechanism reverted with format-051) | — | ⬜ **PENDING** |
-| 9 | LRCX | WATCH | $196.50 (Dec 4) | $179.05 (Dec 24) | −8.88% | **INCORRECT** (opposite direction to index — Note 3) |
-| 10 | VST | WATCH (format-022 hold) | $127.60 (Dec 14) | $148.22 (Dec 22, 4-source) | +16.16% | **INCORRECT** (Energy for AI has no format-052 index pairing) |
-| 11 | CEG | ACCUMULATE | $225.93 (Dec 12) | $279.81 (Dec 22, 4-source) | +23.85% | **CORRECT** |
-| 12 | OKLO | SPECULATIVE | — | — | — | **NULL** (exempt) |
-| 13 | NRG | AVOID | $98.69 (Dec 7) | $106.97 (Dec 23, 2-source) | +8.39% | **INCORRECT** (contradicts bearish) |
-| 14 | SMR | AVOID | $2.74 (Dec 10) | $3.03 (Dec 24, 2-source) | +10.58% | **INCORRECT** (contradicts bearish) |
-| 15 | PLTR | WATCH | $179.83 (Dec 11) | $208.16 (Dec 24, 2-source) | +15.75% | **INCORRECT** (exceeds 1.5x index move — Note 3) |
-| 16 | BAH | WATCH | $107.48 (Dec 11) | No reliable Dec 21-29 close ($100-109 conflicting range) | — | ⬜ **PENDING** |
-| 17 | LMT | WATCH (format-022 hold) | $618.35 (Dec 10) | $624.80 (Dec 24, single-sourced) | +1.04% | ⬜ **PENDING** (falls in the 1-3% ambiguous zone flagged by format-051; not forced) |
-| 18 | RTX | WATCH | $206.04 (Dec 11) | No confirmed Dec 21-29 close (best anchor stays Dec 18 $201.70) | — | ⬜ **PENDING** |
+| # | Ticker | Dec 21 Signal | Dec 21 Origin | Status | Verdict |
+|---|--------|----------------|----------------|--------|---------|
+| 1 | NVDA | WATCH | $119.22 (Dec 15) | Same (origin, forward=$141.83 Dec24) pair already scored for the Dec 18 batch (Dec 28 report) | ⬜ **PENDING** (Note 3) |
+| 2 | AMD | WATCH | $415.79 (Dec 15) | Same pair already scored (Dec 28 report) | ⬜ **PENDING** (Note 3) |
+| 3 | GOOGL | AVOID | ≈$270.77 (Dec 14) | Same pair already scored (Dec 28 report) | ⬜ **PENDING** (Note 3) |
+| 4 | MSFT | WATCH | $439.91 (Dec 11) | Same pair already scored (Dec 28 report) | ⬜ **PENDING** (Note 3) |
+| 5 | META | WATCH | $687.34 (Dec 11) | Same pair already scored (Dec 28 report) | ⬜ **PENDING** (Note 3) |
+| 6 | TSM | WATCH | $323.20 (Dec 14) | Same pair already scored (Dec 28 report) | ⬜ **PENDING** (Note 3) |
+| 7 | ASML | WATCH | $1,271.57 (Dec 14) | Same pair already scored (Dec 28 report) | ⬜ **PENDING** (Note 3) |
+| 8 | AMAT | WATCH | $299.54 (Dec 10) | No confirmed Dec 21-29 close (index-proxy mechanism reverted with format-051) | ⬜ **PENDING** |
+| 9 | LRCX | WATCH | $196.50 (Dec 4) | Same pair already scored (Dec 28 report) | ⬜ **PENDING** (Note 3) |
+| 10 | VST | WATCH (format-022 hold) | $127.60 (Dec 14) | Same pair already scored (Dec 28 report) | ⬜ **PENDING** (Note 3) |
+| 11 | CEG | ACCUMULATE | $225.93 (Dec 12) | Same pair already scored (Dec 28 report) | ⬜ **PENDING** (Note 3) |
+| 12 | OKLO | SPECULATIVE | — | — | **NULL** (exempt) |
+| 13 | NRG | AVOID | $98.69 (Dec 7) | Same origin, forward 1 day fresher (Dec23 vs Dec22) than the pair already scored — not a materially distinct window | ⬜ **PENDING** (Note 3) |
+| 14 | SMR | AVOID | $2.74 (Dec 10) | Same pair already scored (Dec 28 report) | ⬜ **PENDING** (Note 3) |
+| 15 | PLTR | WATCH | $179.83 (Dec 11) | Same pair already scored (Dec 28 report) | ⬜ **PENDING** (Note 3) |
+| 16 | BAH | WATCH | $107.48 (Dec 11) | No reliable Dec 21-29 close ($100-109 conflicting range) | ⬜ **PENDING** |
+| 17 | LMT | WATCH (format-022 hold) | $618.35 (Dec 10) | New pair ($624.80 Dec24, +1.04%), but falls in the 1-3% ambiguous-move zone flagged by format-051; not forced | ⬜ **PENDING** |
+| 18 | RTX | WATCH | $206.04 (Dec 11) | No confirmed Dec 21-29 close (best anchor stays Dec 18 $201.70) | ⬜ **PENDING** |
 
-**Result: 13/18 decisive (5 correct, 8 incorrect), 1 NULL (OKLO), 4 PENDING (AMAT, BAH, LMT, RTX).** Cumulative AS: 443/1152 (38.45%) → **448/1165 (38.45%, effectively flat)**.
+**Result: 0/18 decisive, 1 NULL (OKLO), 17 PENDING — a genuine 0-opportunity report.** Cumulative AS: 443/1152 (38.45%) → **443/1152 (38.45%), genuinely unchanged.**
 
 ---
 
@@ -230,7 +220,7 @@ No breakdown flagged with confidence this session — no fresher same-session cr
 - **Issue #68 (Coverage Score sub-layer-credit question) has been open 34 days / 21 report-sessions without a decision.**
 - **`scripts/prices.sh` has been blocked for 83 consecutive sessions** on a network-egress policy this session cannot change.
 - **The chip-export-control bill becomes law Jan 1, 2027 without Trump's signature** (he reversed his stated intent to sign on Dec 27) — a locked-in catalyst for ASML/AMAT/LRCX/NVDA/AMD.
-- **format-052's first live application worked as designed**, preventing a ≈0.14-point CS decline that would otherwise have been attributed to idiosyncratic AS misses on MSFT/META/TSM/ASML when the real driver was broad-rally beta.
+- **CORRECTED (Note 3): this session's Dec 21 signal batch had 0 scorable opportunities, not 13** — every candidate's origin was a stale carry duplicating a pair already scored for the Dec 18 batch. format-052 has not yet had a genuine first test; that still awaits a batch with a fresh origin.
 - **PLTR overbought** — RSI(14)≈70.8 (Dec 23), with an early pullback noted.
 - **LRCX confirmed material decline** (−8.88% over the lookback window) — the one clear underperformer against the broad rally, tied to its outsized China-revenue exposure.
 - **OKLO's price data quality has degraded to HIGH dispute** on conflicting Dec 21 candidates.
@@ -241,8 +231,8 @@ No breakdown flagged with confidence this session — no fresher same-session cr
 
 - **Actionability Score (AC): 100/100** — all 18 tickers carry a directional-bias signal, entry/exit guidance, a stated risk factor, a timeframe, and a catalyst.
 - **Coverage Score (CV): 100/100** — all 15 layers present. Convention under review per open issue #68 (no change made pending Malik's decision).
-- **Accuracy Score (AS): 38.45%** (448/1165, 5-day lookback cumulative).
-- **Composite Score (CS): 75.38** (0.40×38.4549 + 0.30×100 + 0.30×100 = 75.382).
+- **Accuracy Score (AS): 38.45%** (443/1152, 5-day lookback cumulative — genuinely unchanged this session, Note 3).
+- **Composite Score (CS): 75.38** (0.40×38.4549 + 0.30×100 + 0.30×100 = 75.382, genuinely unchanged this session, Note 3).
 
 ---
 
@@ -252,7 +242,7 @@ No breakdown flagged with confidence this session — no fresher same-session cr
 Checked `needs-approval` and `approved` labels via `gh api` REST at session start: `needs-approval` has 1 open item (issue #68, opened 2026-11-25) — left untouched per protocol, now 34 calendar days / 21 report-sessions unresolved. `approved` is empty. No approvals opened or closed this session.
 
 ### format-052 Confirmed Broad-Rally Neutral-Signal Dampener — Report 1/3
-First live application: fired 4/4 on its eligible candidates (MSFT, META, TSM, ASML all flipped from what would have been INCORRECT to CORRECT "beta-dampened"), correctly declined on 3 candidates that failed its own guardrails (NVDA/AMD/PLTR all exceeded the 1.5x idiosyncratic-outlier threshold; LRCX failed the same-direction test). Net effect: AS/CS landed effectively flat (448/1165 = 38.45%; CS 75.38) versus what would have been a ≈0.14-point CS decline (444/1165 = 38.11%; CS≈75.24) under the old rule. baseline_cs = 75.38 (set at activation, 2026-12-28). 2 more reports needed; expected resolution ~2027-01-05 to 01-07 depending on session cadence.
+**0 opportunities this session (corrected — see Note 3).** This report's first draft incorrectly scored the Dec 21 batch as 13/18 decisive and claimed format-052 fired 4/4 on MSFT/META/TSM/ASML; an automated PR review (Codex) caught that every one of those (and 8 other) candidates reused an (origin, forward) price pair already scored for the Dec 18 batch in the Dec 28 report, which would have double-counted the same realized move as two independent predictions. Corrected: the Dec 21 batch has 0 tickers with a genuinely fresh, not-already-scored origin/forward pair, so format-052 had no eligible candidate to apply its override to. AS/CS are genuinely unchanged (443/1152 = 38.45%; CS 75.38). baseline_cs = 75.38 (set at activation, 2026-12-28), unaffected. report 1/3 stands as a 0-opportunity report; 2 more reports needed before KEEP/DISCARD, expected resolution depending on when a batch next has a genuinely fresh origin.
 
 ### Signal Changes Summary
 **No signal-tier changes today.** VST and CEG hold ACCUMULATE (format-022 holds stay lifted); LMT's hold continues at WATCH despite a fresher, bullish, but still single-sourced anchor (Note 6). GOOGL's AVOID/price-strength tension continues to be flagged for monitoring but not changed.
@@ -260,7 +250,7 @@ First live application: fired 4/4 on its eligible candidates (MSFT, META, TSM, A
 ### Data-Quality Notes
 1. `scripts/prices.sh` remains blocked (83rd consecutive session, Note 1).
 2. No Loop 1/2 gap this cycle (Note 2).
-3. format-052's first live application fired 4/4 and kept AS/CS effectively flat against what would otherwise have been a real decline (Note 3, full table above) — the clearest early evidence yet that this rule addresses a real measurement problem, not just a hypothetical one.
+3. CORRECTED (Note 3): the Dec 21 batch had 0 scorable opportunities, not 13 — every candidate duplicated an already-scored pair from the Dec 18 batch; an automated PR review caught this before merge. AS/CS are genuinely unchanged. format-052 still awaits its real first test.
 4. Chip-export-control bill becomes law Jan 1, 2027 without Trump's signature (Note 4).
 5. New, partly-unconfirmed NVDA catalyst (reported SpaceX spend commitment, Note 5).
 6. New single-sourced LMT anchor, +3.9% implied (Note 6); format-022 hold continues regardless.
