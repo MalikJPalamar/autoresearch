@@ -4,7 +4,7 @@
   "active_experiment_name": "Confirmed Broad-Rally Neutral-Signal Dampener",
   "experiment_start_date": "2026-12-28",
   "reports_scored": 2,
-  "baseline_cs": 75.38,
+  "baseline_cs": 75.52,
   "awaiting_approval": true,
   "awaiting_approval_since": "2026-11-25",
   "approval_issue": 68,
@@ -13,8 +13,8 @@
   "queued_experiment_issue": null,
   "last_report_date": "2026-12-30",
   "last_scored_date": "2026-12-30",
-  "last_cs": 75.38,
-  "last_as": 38.45,
+  "last_cs": 75.52,
+  "last_as": 38.81,
   "updated_by": "loop1+loop2",
   "updated_at": "2026-12-30T21:45:00Z"
 }

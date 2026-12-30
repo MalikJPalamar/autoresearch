@@ -944,9 +944,13 @@ retroactively undone.
 ### Broad-Index Beta-Adjusted Proxy Scoring Protocol (format-051) — DISCARDED 2026-12-28
 
 format-051 ran its full 3-report evaluation (2026-12-22 → 2026-12-28)
-and was DISCARDED: 3-report average CS = (75.49 + 75.44 + 75.38) / 3 =
-75.44 vs. baseline 75.49, delta −0.05 — a DISCARD per the format-010
-precedent (an identical −0.05 delta was discarded there). This is
+and was DISCARDED: 3-report average CS = (75.49 + 75.44 + 75.52) / 3 =
+75.48 vs. baseline 75.49, delta −0.01 — a DISCARD per this project's
+near-zero-delta precedent (figures corrected 2026-12-30: an automated
+PR review on PR #97 found the Dec 18 batch's 13 own-price verdicts used
+stale pre-Dec-18 origins, invalidating them; see the 2026-12-28 report's
+Note 13 and the 2026-12-30 changelog entry for the full correction).
+This is
 despite the rule compiling a perfect 6/6 record across every
 application it ever made (0 opportunities report 1/3, 2/2 correct
 report 2/3 on PLTR/RTX, 4/4 correct report 3/3 on AMAT/BAH/LMT/RTX) —
@@ -962,8 +966,10 @@ etc.) were treated on their own DISCARDs.
 
 ### Confirmed Broad-Rally Neutral-Signal Dampener (format-052, ACTIVE since 2026-12-28, report 1/3)
 
-3-report KEEP/DISCARD against baseline CS 75.38 (today's CS), reverted
-on DISCARD. Signal-logic/scoring-methodology experiment, pre-approved
+3-report KEEP/DISCARD against baseline CS 75.52 (today's corrected CS;
+originally recorded as 75.38, corrected 2026-12-30 — see the 2026-12-28
+report's Note 13), reverted on DISCARD. Signal-logic/scoring-methodology
+experiment, pre-approved
 by Malik 2026-08-20 (auto-evolve, no fresh approval needed). Motivated
 directly by format-051's resolution: 8 of the 2026-12-28 report's 12
 incorrect verdicts were WATCH-tier tickers whose >3% lookback-window
