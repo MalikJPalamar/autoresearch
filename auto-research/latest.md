@@ -1,40 +1,33 @@
-# SA Portfolio Daily Report — 2026-11-20
+# SA Portfolio Daily Report — 2026-12-31
 
-**Methodology:** v1.4 | **Experiment:** format-041 Confirmed Form-4 Insider Transaction Confirmation Overlay (report 3/3, RESOLVING) | **Market Status:** POST-CLOSE (Friday, normal session) | **`scripts/prices.sh` BLOCKED 62nd consecutive session** (all-18 null, `source: none`, `curl: 403`) | **format-041 report 3/3: 0 fires** — a dedicated Form-4/insider search across all 18 tickers found no qualifying filing dated Nov 19/20 for any ticker, the 3rd consecutive zero-fire report — **RESOLVED: DISCARD** (3-report avg CS 75.49 vs. baseline 75.49, delta 0.00) | **format-042 Ex-Dividend-Adjusted Move Confirmation Protocol ACTIVATED same day** (report 1/3) | **No genuinely Nov-19/20-dated settled close confirmed for any of the 18 tickers**, but several tickers picked up useful incremental anchors one-to-three sessions fresher than before (TSM Nov 17, AMAT Nov 18 single-sourced, BAH Nov 13, RTX Nov 17) | **Macro refreshed through Nov 18** for S&P/Nasdaq/Dow (a genuine Nasdaq/S&P-Dow divergence that day) and through Nov 17 for VIX/DXY/10Y/oil | **Nov 13 signal batch: 0 correct / 0 incorrect / 1 NULL (OKLO) / 17 PENDING = 0/18 decisive** — despite 6 of the 18 having a usable exact-date Nov 13 origin price (the best origin-side rate in weeks), no Nov 20 exact-date forward price was found for any of them, so all 6 stay PENDING rather than resolving | **AS unchanged at 38.74% (435/1123); CS unchanged at 75.49** | **No approval issues opened or closed**
+**Methodology:** v1.4 | **Experiment:** format-052 Confirmed Broad-Rally Neutral-Signal Dampener (report 3/3 — RESOLVES TODAY) | **Market Status:** POST-CLOSE (Thursday, year-end) | **`scripts/prices.sh` BLOCKED, 85th consecutive session** (all-18 null, `source: none`, `curl: 403 connect_rejected` on `query1.finance.yahoo.com` and `stooq.com` — confirmed environment egress-policy block, unchanged) | **⚠️ SECOND RETROACTIVE CORRECTION this session (flagged by an automated Codex review on this report's own PR #99): the Dec 18 batch's remaining 4 "index-proxy" verdicts (AMAT, BAH, LMT, RTX) are ALSO invalid** — both because their own origins (Dec 10/Dec 11) are not genuinely Dec 18, and because the proxy was computed from a single day's index change instead of the full window return. **Corrected Dec 18 batch: 0/18 decisive, 1 NULL (OKLO), 17 PENDING — the entire batch was invalid.** Cumulative AS reverts: 442/1139 (38.81%) → **438/1135 (38.59%)**; CS: 75.52 → **75.44**. Full detail in Note 1 below and in a new Note 14 added to the 2026-12-28 report. | **Dec 23 signal batch scored today: 0/18 decisive, 1 NULL (OKLO), 17 PENDING** — AMAT and LMT, scored as decisive in this report's first draft, were caught by the same review as using non-Dec-23 origins (Dec 21, Dec 18) and an incomplete trading-day window; corrected to PENDING (Note 2) | **format-052 RESOLVES: 0/3 opportunities fired across its full run → 3-report avg CS 75.44 vs. corrected baseline 75.44, delta 0.00 = DISCARD** (exact-zero-delta precedent) | **format-053 Energy-for-AI Index-Proxy Pairing Extension ACTIVATED today**, baseline_cs corrected to **75.44** | **Real per-ticker current-price data recovery this session** — fresh Dec 28 closes for AMAT, TSM, ASML, LRCX, LMT (current-price display only, not used for scoring — see Note 2) | **LMT's format-022 HIGH-dispute hold LIFTS** on a newly 2-source-confirmed Dec 28 close — reverts to underlying **ACCUMULATE** (this determination is independent of the scoring-batch issue and stands) | **⚠️ Branch/PR backlog: `sa-main` has not advanced since PR #62 merged 2026-11-24 — now 37 calendar days, 21+ open superseding daily-report PRs (#70-#99).** | **Issue #68 remains open since Nov 25 — now 36 calendar days / 24 report-sessions unresolved** | **Supabase mirror sync failed again (21st consecutive session)**
 
 ---
 
 ## ⚠️ Operational Notes
 
-**1. `scripts/prices.sh` blocked 62nd consecutive session.** `bash scripts/prices.sh --json` returns `source: none` / all-null for all 18 tickers; `curl` fails with HTTP 403 against both `query1.finance.yahoo.com` and `stooq.com`. All data below is from WebSearch (four parallel sector/macro research passes).
+**1. SECOND RETROACTIVE CORRECTION (made this session on PR #99, flagged by an automated Codex review before merge): the Dec 18 batch's last 4 "decisive" verdicts (AMAT, BAH, LMT, RTX — the format-051 index-proxy applications that survived the Dec 30 report's first correction) are also invalid.** Two independent defects, either one sufficient on its own:
+- **Window-measurement error:** the proxy used only the Dec 24 single-day index change (Nasdaq +0.63%, S&P 500 +0.70%) as the substitute for each ticker's move, not the index's return over the full origin-to-forward window these signals actually needed to resolve. Recomputed properly from confirmed closes (S&P 500 Dec 10 $7,046.57, Dec 11 $7,065.27, Dec 24 $7,430.93; Nasdaq Dec 11 23,584.28, implying Dec 10 ≈23,333.3 via Dec 11's confirmed +1.07% day-change), the real window returns are **+7.95% (AMAT/Nasdaq, Dec 10→24), +5.46% (LMT/S&P, Dec 10→24), +5.18% (BAH/RTX/S&P, Dec 11→24)** — all far above the rule's <1% bar, and in the opposite direction from what was recorded as "correct."
+- **Origin-date mismatch:** independently of the above, these 4 tickers' own origin dates (AMAT/LMT Dec 10, BAH/RTX Dec 11) are not genuinely Dec 18 either — the identical defect already found and corrected in the other 13 tickers on Dec 30. The index-proxy mechanism substitutes for an unconfirmable *forward* price; it does not validate an already-invalid *origin* date.
+**Corrected: all 4 move to PENDING. The entire Dec 18 batch is now 0/18 decisive, 1 NULL (OKLO), 17 PENDING.** Cumulative AS reverts to the pre-Dec-18-batch value: 442/1139 (38.81%) → **438/1135 (38.59%)**; CS: 75.52 → **75.44** — both now exactly matching the 2026-12-23 report's own figures, since the Dec 18 batch never validly produced a single decisive score across any of its three rounds of attempted scoring. Full detail, including the corrected format-051 resolution math, is logged as Note 14 in the 2026-12-28 report. This correction is applied to this file, `results.tsv`, `changelog.md`, `state.json`, and `methodology.md`.
 
-**2. format-041 Confirmed Form-4 Insider Transaction Confirmation Overlay — report 3/3: 0 fires. RESOLVED: DISCARD.** A dedicated per-ticker Form-4/insider-transaction search was run across all 18 tickers this session (SecForm4, OpenInsider, Fintel, Bullfincher, StockTitan, QuantiSNow, Quiver Quantitative, and the AFM register for ASML). No qualifying filing dated 2026-11-19 or 2026-11-20 was found for any ticker — no open-market buy cluster, no single purchase over ~$1M, no outsized non-routine sale. Near-misses specifically checked and declined: AMD's Lisa Su Form 144 (filed Nov 16, routine scheduled-sale notice, too early and not an open-market Form 4 fire) and a Forrest Norrod Form 4 (Nov 15-16, routine). This is the 3rd consecutive zero-fire report. **3-report average CS 75.49 vs. baseline_cs 75.49 (delta 0.00) = DISCARD** per this project's exact-zero-delta precedent (format-015, format-023, format-034, format-035, format-038, format-040). This is the **10th consecutive zero-fire discard** in the "confirmed-same-session-event override" family (RSI-threshold format-012, golden/death-cross format-017, MACD format-018, earnings format-020, extreme-volume format-021, momentum-tilt format-030, gap-reaction format-034, intraday-snapshot format-036, governance format-040, now Form-4 format-041). Reverted in methodology.md.
+**2. Dec 23 signal batch rescored to PENDING for AMAT and LMT (same review, same session).** This report's first draft scored AMAT ($317.75 Dec 21 origin → $303.99 Dec 28 forward, −4.33%) and LMT ($601.16 Dec 18 origin → $623.61 Dec 28 forward, +3.74%) as decisive INCORRECT verdicts under the "Dec 23 batch" label. Both origins are not genuinely Dec 23-dated (Dec 21 and Dec 18 respectively) — the same exact-date-origin violation as Note 1, just one day fresher. AMAT's window (Dec 21→Dec 28) is also only 4 trading days, short of the standard 5-day lookback. **Corrected: both move to PENDING.** The Dec 23 batch is therefore **0/18 decisive, 1 NULL (OKLO), 17 PENDING** — no tickers in this project's live universe currently have both a genuinely-dated Dec 23 origin and a confirmed forward price. The fresh Dec 28 closes for AMAT, TSM, ASML, LRCX, and LMT found this session (Note 3) remain valuable as current-price data for the per-sector tables below, just not as inputs to a decisive scoring verdict under an incorrect date label.
 
-**3. format-042 Ex-Dividend-Adjusted Move Confirmation Protocol ACTIVATED same day (report 1/3).** Motivated by a recurring, concrete error source already caught twice in this project's own history: BAH's Nov 12 ex-dividend date was originally mis-costed at the annualized $2.36/share rate instead of the confirmed quarterly $0.59/share rate (corrected 2026-11-19 after an automated PR review caught it), and this session independently surfaced two more live ex-dividend dates (MSFT, $0.98/share, ex-date Nov 19; RTX, ex-date Nov 20 — today) that the project has no standing mechanism to net out before classifying a signal's forward move. See Note 9 below for the full experiment writeup.
+**3. Real per-ticker current-price data recovery this session — the first new dated prints since Dec 23/24.** Five sector-grouped WebSearch passes confirmed Dec 28 closes for AMAT ($303.99, +2.17%, single-sourced), TSM ($348.03, ~flat, single-sourced), ASML ($1,402.11, +4.28%, single-sourced), LRCX (≈$185.93, +3.84%, single-sourced but chains exactly to the existing Dec 24 $179.05 anchor: 179.05×1.0384=185.93), and LMT ($623.61, −0.19%, 2-source: TradingKey + Motley Fool). Also recovered: a fresh Dec 28 VIX close (15.43, +4.12%, replacing the prior session's unconfirmed "~17" approximation) and Dec 29 broad-index closes (S&P 7,393.40 −0.3%, Dow 50,455.94 −0.1%, Nasdaq 24,936.33 −0.6%).
 
-**4. NVDA: the Nov 17→Nov 18 chain now cross-checks cleanly.** A fresh Nov 17 close of **$155.46 (-0.44%)** was found this session (WCAX/AP-wire network, multiple republications) — at first glance this looked like it might conflict with the already-adopted Nov 18 close of $150.96 (-2.89%, 3 independent sources, adopted in the 2026-11-19 report), but the arithmetic reconciles exactly: $155.46 → $150.96 is a -2.89% move, matching the already-recorded change precisely. This is a genuine confirmation, not a conflict — NVDA's Nov 17-18 price chain is now doubly anchored. No fresher Nov 19/20 print found. NVDA remains **WATCH** (governance vacuum unresolved — still no permanent CEO named; Axios still lists Rene Haas, Lisa Su, Thomas Kurian, Nikesh Arora, and a Trump-floated Tim Cook as candidates, alongside internal names Bill Dally/Michael Kagan/Jeff Fisher — nothing dated Nov 19/20 on a decision).
+**4. `scripts/prices.sh` remains blocked — 85th consecutive session.** Re-confirmed directly: `curl: (22) ... 403`, `connect_rejected` on both `query1.finance.yahoo.com` and `stooq.com` per the agent-proxy diagnostic. This is an environment network-policy setting (these two hosts are not on this session's egress allowlist) — outside this session's or any report-writing session's control. **This has now blocked the primary price source for roughly four straight months.** If the project wants `scripts/prices.sh` working again, the egress allowlist for this environment needs `query1.finance.yahoo.com` and/or `stooq.com` added — a change only Malik can make.
 
-**5. TSM: a fresher, two-source Nov 17 close found — $359.69 (-3.68%), replacing the stale Nov 16 $373.45 single-source anchor.** Confirmed via heygotrade, roughly corroborated by TradingKey (~-3.37%). Driven by a new US Commerce Department rule tightening chip-foundry/packager export checks — a real, dated catalyst distinct from the Nov 12 employee-data-exposure disclosure. No Nov 18-20 figure found (a Korean-site snapshot showing two inconsistent intraday/close reads on the same page is rejected, not adopted). TSM remains **WATCH**.
+**5. format-052 (Confirmed Broad-Rally Neutral-Signal Dampener) RESOLVES today — 0/3 opportunities, clean DISCARD.** With AMAT and LMT both corrected to PENDING (Note 2), today's report has no decisive candidates at all to test the dampener against — consistent with reports 1/3 (Dec 29) and 2/3 (Dec 30), which also had zero. Combined with the Dec 18 batch's correction (Note 1), the corrected baseline_cs for this experiment is **75.44** (not 75.52). 3-report average CS: (75.44 + 75.44 + 75.44) / 3 = **75.44** vs. baseline_cs 75.44 → **delta 0.00 = DISCARD**, per this project's exact-zero-delta precedent (format-015, -023, -034, -035, -038, -040, -041). Reverted per the auto-evolve rule; methodology.md's format-052 section is updated to DISCARDED with this corrected rationale. This is the **13th consecutive zero-or-near-zero-fire DISCARD** in the broader "confirmed-same-session/beta-adjustment" experiment family.
 
-**6. AMAT: a single-sourced Nov 18 close found — $352.30 (+0.88%), a partial bounce from the post-earnings slide.** Schwab (surfaced twice in the search), not independently cross-confirmed by a second source — flagged MEDIUM-confidence color, not a firm anchor upgrade. Context: AMAT fell 5.5% Nov 16 and ~0.9% Nov 17 before this modest Nov 18 recovery. No signal change; AMAT remains discretionary **WATCH** (format-022 hold already lifted since Nov 13).
+**6. format-053 Energy-for-AI Index-Proxy Pairing Extension ACTIVATED today**, baseline CS corrected to **75.44**. Rule text unchanged from the original activation (see methodology.md): extends the format-051/052 index-proxy mechanism to VST/CEG/OKLO/NRG/SMR via the Utilities Select Sector SPDR (XLU) as proxy, same small/large-move thresholds for WATCH tickers and standard directional-match for AVOID tickers (NRG, SMR). Given today's findings (Notes 1-2), this experiment's own future applications will need to independently confirm that any origin used is genuinely dated to the report being scored — not a carry from an earlier session — before applying the proxy. Report 1/3 begins next session.
 
-**7. BAH and RTX: both picked up real incremental anchors this session, both exempt from/holding their existing classification.** BAH: a new Nov 13 close of **$86.21 (-0.25%)** reconciles smoothly against the existing Nov 11 $87.39 anchor (small, continuous decline, no ex-div confusion this time — Nov 12's ex-div adjustment is already correctly accounted for per the 2026-11-19 correction). No fresh Nov 2026 political-spending-scrutiny news found this session (the only hit was a stale Jan 2026 Treasury-contract-cancellation story — not reused). BAH remains **AVOID**. RTX: a new Nov 17 close of **$198.00** (Benzinga) is consistent with the existing Nov 13 $198.58 anchor (small move, same chain). **RTX's ex-dividend date is today, Nov 20** — flagged for format-042's benefit; today's/Monday's price move should be read net of that mechanical adjustment once a Nov 20 print surfaces. RTX remains **WATCH**.
+**7. LMT's format-022 HIGH-dispute hold LIFTS.** This determination is independent of Notes 1-2 (it concerns LMT's *current* signal tier based on *current* data quality, not a backward-looking scoring verdict). The Dec 28 $623.61 close (Note 3) is 2-source confirmed (TradingKey, Motley Fool) and internally consistent with the standing Dec 24 $624.80 anchor (a plausible −0.19% one-day drift). Per the standing format-022 rule, a ticker's hold automatically lifts once its dispute severity drops out of HIGH; reclassifying LMT MEDIUM, the hold lifts and LMT reverts to its underlying **ACCUMULATE** signal.
 
-**8. LMT: no fresher confirmed print beyond the existing Nov 13 $596.04 anchor; a Nov 17 $590.34 candidate is noted but not adopted.** The $590.34 figure (source clarity poor) is directionally consistent with a small pullback from $596.04 but was not independently cross-confirmed this session — logged as a candidate only, per the standing format-016 convention, not promoted to confirmed. A separate Robinhood snapshot showing $603.50 is explicitly dated Oct 23 (stale, excluded). LMT's underlying view remains ACCUMULATE, mechanically held at **WATCH** by format-022 (HIGH dispute, no confirmed Nov 19/20 print).
+**8. Branch/PR backlog — now 37 calendar days since PR #62 merged (2026-11-24), still growing.** 21+ open, clean, superseding daily-report PRs sit stacked on GitHub (#70 through #99), plus 1 older unrelated stale PR (#39, Oct 4). This session's tooling is restricted to pushing only its own assigned branch and cannot merge into `sa-main` directly — **this remains the single most consequential open item for Malik**, now over five weeks old.
 
-**9. format-042 rule detail.** When a ticker has a confirmed ex-dividend date falling within the 5-trading-day signal-scoring window (origin date to scoring date, inclusive) or within the current report's own forward-looking price assessment, net the per-share dividend amount out of the raw price change before (a) classifying a 5-day-lookback signal as correct/incorrect/neutral, and (b) describing a same-session price move as "real" selling/buying pressure. Does not change AC/CV scoring; targets AS-scoring precision and report narrative accuracy only. Signal-logic experiment, pre-approved by Malik 2026-08-20 (auto-evolve, no fresh approval needed). `baseline_cs` = 75.49 (today's CS). Report 1/3 (Nov 20): no signal-scoring window currently has a confirmed ex-dividend date landing inside it that would change a verdict (the Nov 13 batch scored 0 decisive today regardless, so the rule had no verdict to adjust); logged as a 0-opportunity report, not a 0-fire report — MSFT's Nov 19 and RTX's Nov 20 ex-dividend dates are both live and will be the rule's first real test candidates once a confirmed forward price lands on or after those dates.
+**9. Approval inbox.** `needs-approval`: issue #68 (Coverage Score sub-layer-credit question, opened Nov 25) remains the sole open item, now 36 calendar days / 24 report-sessions unresolved, left untouched per protocol. `approved`: empty. No approvals opened or closed this session.
 
-**10. VST, CEG, OKLO, NRG, SMR: no fresher confirmed Nov 19/20 print for any of the 5; all previously-adopted anchors from the 2026-11-19 report stand unchanged.** VST ($125.58, Nov 18, 2 sources) and CEG ($262.74, Nov 18, 2 sources) both continue their format-022 holds (HIGH dispute, no Nov 19/20 print). A new search found an older Nov 16 VST anchor ($130.16, Wedbush) and stale/conflicting CEG candidates (Nov 9 $276.09, undated $252-295 range) — neither contradicts nor improves on the already-adopted Nov 18 anchors, so both are carried forward unchanged. OKLO: a corroborating Nov 17 anchor ($22.37, Benzinga + AAII agree) was found, consistent with the already-adopted Nov 18 $22.02 anchor (MarketBeat); OKLO remains **SPECULATIVE** (exempt from format-022). NRG: the only fresh data found (Nov 10 $97.11-97.40) is older than the existing Nov 16 $93.99 anchor — ignored; NRG remains **AVOID** (exempt). SMR: a new three-point chain (Nov 10 $5.22 → Nov 13 $4.625 → Nov 18 ~$4.35, none explicitly labeled a settled close) is directionally consistent and plausibly resolves the prior session's unresolved $4.09-vs-$5.08 dispute toward the lower end, but per the research recommendation it is logged as color only, not promoted to a confirmed anchor — SMR's dispute severity remains HIGH/unresolved. SMR remains **AVOID** (exempt).
-
-**11. GOOGL, MSFT, META: no fresher confirmed print found; all anchors carry forward from the 2026-11-19 report unchanged.** GOOGL's best anchor remains Nov 12's confirmed $298.70 (+1.79%); GOOGL remains **AVOID**. MSFT's best anchor remains Nov 16's confirmed $517.99 (-1.12%); **MSFT's ex-dividend date was Nov 19** ($0.98/share, pay date Dec 10) — noted for format-042. No dated stock-moving Ignite-conference catalyst found despite the conference running through today. MSFT remains **WATCH**. META's best anchor remains Nov 18's confirmed $616.38 (2 sources, clean); a Nov 16 $626.41 figure resurfaced this session but only reconfirms one side of the already-logged same-publisher internal contradiction flagged 2026-11-19 (heygotrade's English vs. Indonesian editions disagreeing on Nov 16's figure) — does not resolve it, does not affect the Nov 18 anchor. META's confirmed Italy fine is clarified: **€805M (Nov 14), an ePrivacy/consent-violation action from Italy's Garante, not an antitrust fine** (~0.47% of global revenue; Meta is appealing; 60 days to remediate the Android gallery-access feature). META remains **WATCH**.
-
-**12. AMD: a single-sourced, unconfirmed Nov 17 close candidate ($503.41, -0.17%, heygotrade only) implies a notable ~14% decline from the existing Nov 12 $585.30 anchor.** This sits just under the project's ~15% stale-data-mislabel threshold, and there is some plausible explaining context (a broad AI-stock selloff this week, sector-wide jitters tied to NVDA's governance/price slide), but with only one source and no second corroboration, this is flagged as an unconfirmed, caution-only candidate per format-024/016 — **not adopted as the new anchor**. AMD's confirmed anchor remains Nov 12's $585.30 (+5.86%) pending independent corroboration. AMD completed its World Labs acquisition (announced Sept, closed Nov 16; Fei-Lei Li now AMD EVP/Chief Scientist); a reported ~$8.2B deal value is single-sourced and unconfirmed by AMD directly ("terms not disclosed" per others) — logged as background color only. AMD remains **WATCH**.
-
-**13. LRCX, ASML: no fresher confirmed print for either; both carry forward unchanged.** LRCX's anchor remains Nov 13's $225.92; a Benzinga Nov 17 $210.69 candidate is explicitly self-contradictory against its own displayed YTD chart data and is rejected, as are undated RSI(14)/support-resistance figures that don't reconcile with the current price range. LRCX remains **WATCH**. ASML remains the thinnest/most unreliable data chain of the 18 tickers — no current-week catalyst found at all (ASML/China-DUV coverage located is from late July, explicitly stale, not used); ASML remains **WATCH**.
-
-**14. No options-flow data found for any of the 18 tickers today.** Skipping per standing practice.
-
-**15. No approval issues opened or closed.** `needs-approval`/`approved` labels both empty on `MalikJPalamar/autoresearch` at session start.
+**10. Supabase mirror sync failed again — 21st consecutive session.** `mcp__Supabase__get_project` reports project `tjaqenludemumniqhwva` as `ACTIVE_HEALTHY`; `mcp__Supabase__list_tables` fails with `Connection terminated due to connection timeout` — identical symptom to the prior 20 sessions. Git remains the authoritative record.
 
 ---
 
@@ -42,62 +35,46 @@
 
 | Metric | Level | Note |
 |--------|-------|------|
-| S&P 500 | **CONFIRMED Nov 18 close: 7,323.63 (-0.23%, -16.90)** | 5th straight losing session. Supersedes the prior Nov 17 anchor (7,340.53). No Nov 19/20 print confirmed. |
-| Nasdaq Composite | **CONFIRMED Nov 18 close: 24,429.89 (+0.42%, +101.50)** | Bucked the broader selloff — a genuine single-day divergence from S&P/Dow (Note 16). Supersedes the prior Nov 17 anchor (24,328.38). |
-| Dow Jones | **CONFIRMED Nov 18 close: 50,198.17 (-1.11%, -561.25)** | Supersedes the prior Nov 17 anchor (50,759.42). |
-| VIX | **Confirmed chain: Nov 16 close 22.91 → Nov 17 close 25.46 (+11.1%) → Nov 18 close 24.52 (-3.69%)** | A rise-then-partial-pullback sequence, all via FRED/aggregator cross-check. Regime: upper end of "normal" (15-25), briefly touching "elevated" territory Nov 17. |
-| DXY | **CONFIRMED Nov 17: ~103.51** (slipped 0.1% off a 19-month high) | Supersedes the prior Nov 12 anchor (~103.17-103.19). No Nov 18-20 figure found. |
-| US 10Y Yield | **CONFIRMED Nov 17: ~5.11%** | Nov 18 opening read ~5.089% (2-week low) noted but not a confirmed settle; 5.11% used as the anchor. |
-| WTI / Brent Crude | **CONFIRMED Nov 17: WTI ~$85.80 (+0.16%)** | Down from the Nov 12 anchor (~$89.36); no red flag, consistent with the week's broader risk-off tone. An undated $88.56 settlement figure could not be placed to a date and is excluded. |
-| NVDA earnings | **CONFIRMED beat-and-raise (Nov 17, after close)** | Revenue $115.8B vs. ~$109.2B consensus, EPS $2.68, Q4 guide $130B vs. $125.1B consensus. Unchanged from prior reports. |
-| NVDA price reaction | **CONFIRMED: $155.46 (Nov 17) → $150.96 (Nov 18, -2.89%)** | See Note 4 — the two dates now cross-check exactly. |
+| S&P 500 | **Dec 29: 7,393.40, −0.3%** (confirmed wire recap) | Freshest confirmed print; Dec 28: 7,418.97, −0.2%. |
+| Nasdaq Composite | **Dec 29: 24,936.33, −0.6%** | Same source; Dec 28: 25,090.63, −0.4%. |
+| Dow Jones | **Dec 29: 50,455.94, −0.1%** | Same source; Dec 28: 50,481.92, −0.1%. |
+| VIX | **Dec 28: 15.43, +4.12%** (new confirmed figure, replaces prior "~17" approximation) | LOW-NORMAL regime boundary; no Dec 29-31 print found. |
+| DXY | ≈106.35 (Dec 23, carried) | Now 8 sessions stale on an exact level. |
+| US 10Y Yield | ≈5.03% (Dec 28-29) | Essentially unchanged from the standing ~5.0-5.04% range. |
+| Oil (WTI) | **Dec 29: ≈$80.00, −0.61%** | Fresher than the prior Dec 23 $82.13 carry. |
+| FOMC | Unchanged: 25bp hike Dec 9 to 4.00-4.25% (Chair Warsh). Next meeting **Jan 27, 2027**; market now pricing two hikes in 2027. | |
+| Earnings calendar | No confirmed earnings dates moved up for any of the 18 tickers this session. | |
+| AI-chip/trade news | Chip-export-control bill (Senate Dec 20, House 331-0 Dec 21) becomes law **Jan 1, 2027** without Trump's signature — effective tomorrow. | |
+| Geopolitical | US strikes on Cuba (Dec 28) reaction continues to fade; no fresh escalation found. | |
 
-**Macro summary:** Confirmed data through Nov 18 shows a continuing risk-off, tech-skeptical tone at the index level (S&P -0.23%, Dow -1.11%) with one notable divergence — the Nasdaq actually gained (+0.42%) the same session despite NVDA's own 5th straight down day, suggesting breadth outside the most AI-capex-exposed names. VIX's Nov 17 spike to 25.46 (briefly brushing the "elevated" 25-35 band) before easing to 24.52 on Nov 18 reflects the week's volatility without a clean breakout past the normal regime.
-
----
-
-## Nov 13 Signal Batch Scoring (5 Trading Days)
-
-5th trading day after 2026-11-13 (Friday): Nov 16, 17, 18, 19, 20 (no holiday gap). Per the strict exact-date-only convention, both the origin price (Nov 13, as published) and the scoring-date price (Nov 20) must be confirmed exact-date prints to produce a decisive verdict.
-
-**Origin side:** the Nov 13 report (reconstructed from Supabase) published confirmed exact-date Nov 13 prices for 6 of the 18 tickers — the best origin-side rate in many weeks: NVDA $162.86, AMD $529.00, GOOGL $295.80, MSFT $523.00, AMAT $358.54, LRCX $222.72.
-
-**Forward side:** no Nov 20 (today's) confirmed exact-date price was found for any of the 18 tickers in this session's research (the chronic blackout extends to today itself — see Operational Note 1). This means none of the 6 origin-usable tickers can resolve today; all 6 join the other 12 as PENDING.
-
-| # | Ticker | Signal (Nov 13, as published) | Base (Nov 13, exact-date) | Nov 20 read | Verdict |
-|---|--------|--------|----------------|-----------------|---------|
-| 1 | NVDA | WATCH | $162.86 (confirmed) | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 2 | AMD | WATCH | $529.00 (confirmed, MEDIUM dispute) | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 3 | GOOGL | AVOID | $295.80 (confirmed) | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 4 | MSFT | WATCH | $523.00 (confirmed, MEDIUM dispute) | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 5 | META | WATCH | No Nov 13 print found | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 6 | TSM | WATCH | No Nov 13 print found | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 7 | ASML | WATCH | No Nov 13 print found | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 8 | AMAT | WATCH (hold lifted same day) | $358.54 (confirmed, MEDIUM dispute, -6.00%) | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 9 | LRCX | WATCH | $222.72 (confirmed, MEDIUM-HIGH dispute, -5.00%) | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 10 | VST | WATCH (format-022 hold; underlying ACCUMULATE) | No Nov 13 print found | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 11 | CEG | WATCH (format-022 hold; underlying ACCUMULATE) | No Nov 13 print found | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 12 | OKLO | SPECULATIVE | — | — | ⬜ **NULL** (risk classification, no directional call) |
-| 13 | NRG | AVOID | No Nov 13 print found | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 14 | SMR | AVOID | No Nov 13 print found | No confirmed Nov 20 print (disputed) | ⬜ **PENDING** |
-| 15 | PLTR | WATCH | No Nov 13 print found | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 16 | BAH | AVOID | No Nov 13 print found | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 17 | LMT | WATCH | No Nov 13 print found | No confirmed Nov 20 print | ⬜ **PENDING** |
-| 18 | RTX | WATCH | No Nov 13 print found | No confirmed Nov 20 print | ⬜ **PENDING** |
-
-**Result: 0 correct / 0 incorrect / 1 NULL (OKLO) / 17 PENDING = 0/18 decisive (0%).** The forward side is the blocking constraint for all 17 this time — the first session where the origin side itself was not the limiting factor for most of the batch.
-
-**AS: 38.74% → 38.74%** (435/1123; unchanged — zero decisive scores added today).
+**Macro summary:** A mild, continued pullback into year-end on thin liquidity, with the chip-export-control bill becoming law tomorrow as the dominant forward catalyst for Semiconductors specifically. VIX's confirmed 15.43 keeps the regime low-normal. The 10Y holding above 5% with two 2027 hikes being priced is a genuine hawkish-leaning signal against an otherwise risk-on year-end tape.
 
 ---
 
-## format-041 Confirmed Form-4 Insider Transaction Confirmation Overlay — Report 3/3, RESOLVED: DISCARD
+## Dec 23 Signal Batch Scoring (5 Trading Days) — corrected, 0/18 decisive
 
-See Note 2 above for full detail. 3-report average CS 75.49 vs. baseline 75.49 (delta 0.00) = DISCARD. Reverted in methodology.md.
+| # | Ticker | Dec 23 Signal | Best-available Origin | Forward (best) | Verdict |
+|---|--------|----------------|----------------|-----------------|---------|
+| 1 | NVDA | WATCH | $134.93 (Dec 22) | No confirmed $ print since Dec 24 | ⬜ **PENDING** |
+| 2 | AMD | WATCH | ≈$475 (Dec 22) | Dec 28 headline appears to recycle the Dec 24 move (format-026) | ⬜ **PENDING** |
+| 3 | GOOGL | AVOID | ≈$289.92 (Dec 22) | Dec 28 −0.9% directional only, no $ confirmed | ⬜ **PENDING** |
+| 4 | MSFT | WATCH | ≈$458.91 (Dec 22) | No confirmed print found | ⬜ **PENDING** |
+| 5 | META | WATCH | ≈$732.04 (Dec 22) | Dec 28 −1.1% directional only, no $ confirmed | ⬜ **PENDING** |
+| 6 | TSM | WATCH | $323.20 (Dec 14 — stale, not Dec 23) | Dec 28 $348.03 confirmed, but origin invalid | ⬜ **PENDING** |
+| 7 | ASML | WATCH | $1,271.57 (Dec 14 — stale) | Dec 28 $1,402.11 confirmed, but origin invalid | ⬜ **PENDING** |
+| 8 | AMAT | WATCH | $317.75 (Dec 21 — **not genuinely Dec 23**, Note 2) | Dec 28 $303.99 | ⬜ **PENDING** (Note 2 — corrected from INCORRECT) |
+| 9 | LRCX | WATCH | $196.50 (Dec 4 — stale, disputed) | Dec 28 ≈$185.93 confirmed, but origin invalid | ⬜ **PENDING** |
+| 10 | VST | ACCUMULATE | $148.22 (Dec 22) | No fresher print found | ⬜ **PENDING** |
+| 11 | CEG | ACCUMULATE | $279.81 (Dec 22) | No fresher print found | ⬜ **PENDING** |
+| 12 | OKLO | SPECULATIVE | $20.39 (Dec 22) | — | **NULL** (exempt) |
+| 13 | NRG | AVOID | $107.82 (Dec 22) | No fresher print found | ⬜ **PENDING** |
+| 14 | SMR | AVOID | $2.73 (Dec 22) | No fresher print found | ⬜ **PENDING** |
+| 15 | PLTR | WATCH | $204.26 (Dec 18) | Dec 24 $208.16 confirmed, +1.91% — inside the undefined 1-3% scoring band | ⬜ **PENDING** |
+| 16 | BAH | WATCH | $107.10 (Dec 18) | No fresher reliable print | ⬜ **PENDING** |
+| 17 | LMT | WATCH (format-022 hold, then lifted — Note 7) | $601.16 (Dec 18 — **not genuinely Dec 23**, Note 2) | Dec 28 $623.61 | ⬜ **PENDING** (Note 2 — corrected from INCORRECT) |
+| 18 | RTX | WATCH | $201.70 (Dec 18) | No confirmed print; Dec 28 directional reports conflict | ⬜ **PENDING** |
 
-## format-042 Ex-Dividend-Adjusted Move Confirmation Protocol — Report 1/3, ACTIVATED
-
-See Note 3 and Note 9 above for full detail. `baseline_cs` = 75.49.
+**Result: 0/18 decisive, 1 NULL (OKLO), 17 PENDING.** Cumulative AS: unchanged by today's own scoring, but corrected (Note 1) from 442/1139 (38.81%) to **438/1135 (38.59%)**.
 
 ---
 
@@ -105,164 +82,96 @@ See Note 3 and Note 9 above for full detail. `baseline_cs` = 75.49.
 
 ### AI Compute
 
-| Ticker | Signal | Price (Nov 20) | Technical Note | Dispute Severity |
-|--------|--------|------|-----------------|-------------------|
-| NVDA | WATCH (unchanged) | No Nov 19/20 print found; best anchor Nov 18's confirmed $150.96 (-2.89%), now doubly cross-checked via Nov 17's $155.46 (Note 4) | 5th straight down day; earnings beat unchanged | HIGH — no confirmed print today |
-| AMD | WATCH (unchanged) | No Nov 19/20 print found; confirmed anchor remains Nov 12's $585.30 (+5.86%); a single-sourced, unconfirmed Nov 17 $503.41 candidate not adopted (Note 12) | World Labs acquisition closed Nov 16 | HIGH — no confirmed print today |
-| GOOGL | AVOID (unchanged) | No Nov 19/20 print found; best anchor Nov 12's confirmed $298.70 (+1.79%) | Stale | HIGH — no confirmed print today |
-| MSFT | WATCH (unchanged) | No Nov 19/20 print found; best anchor Nov 16's confirmed $517.99 (-1.12%) | Ex-dividend Nov 19, $0.98/share (Note 11) | HIGH — no confirmed print today |
-| META | WATCH (unchanged) | No Nov 19/20 print found; best anchor Nov 18's confirmed $616.38 (clean, 2 sources) | Italy €805M ePrivacy fine clarified (Note 11) | HIGH — no confirmed print today |
+| Ticker | Signal | Price (best confirmed) | Dispute Severity |
+|--------|--------|------|-------------------|
+| NVDA | WATCH (unchanged) | Dec 24 $141.83 (+0.72%); Dec 28 reported flat (directional) | MEDIUM |
+| AMD | WATCH (unchanged) | Dec 24 $481.10 (−1.34%); no fresh print | HIGH |
+| GOOGL | AVOID (unchanged) | Dec 24 $292.91 (+1.21%); Dec 28 −0.9% directional | MEDIUM-HIGH |
+| MSFT | WATCH (unchanged) | Dec 24 $466.63 (+1.40%); no fresher print | HIGH |
+| META | WATCH (unchanged) | Dec 24 $736.89 (+0.91%); Dec 28 −1.1% directional | MEDIUM-HIGH |
 
 | Ticker | Entry/Exit Zone | Risk Factor | Catalyst | Timeframe |
 |--------|-------------------|--------------|----------|-----------|
-| NVDA | Hold; no new entries pending a confirmed print or leadership-search resolution | Unresolved governance transition; China-regulatory overhang; earnings reaction itself bearish | Q3 FY2027 earnings confirmed (Nov 17); no CEO-search timeline | Short (1-2w), elevated volatility |
-| AMD | Hold; no new entries | Sector-beta exposure, incl. NVDA-governance contagion risk; unconfirmed decline candidate (Note 12) | Q3 2026 already reported (Nov 3, confirmed beat); World Labs deal closed | Short (1-2w), elevated volatility |
-| GOOGL | Held at AVOID | Confirmed negative FCF trend; capex guided $195-205B for 2026 | Next catalyst Q4 2026 results ~late Jan/early Feb 2027 | Medium (1-3mo) |
-| MSFT | Hold; strong confirmed underlying fundamentals (Oct 29 beat) | AI-regulatory-scrutiny risk; Azure Maia 300 ramp/execution risk | Q1 FY2027 already reported (beat-and-raise); Ignite conference ongoing | Medium (1-3mo) |
-| META | Hold; no new entries | AI capex/ROI skepticism; confirmed €805M Italy ePrivacy fine (appealing) | Q3 2026 already reported (Oct 21) | Short (1-2w) |
+| NVDA | Hold; no new entries | Named in export-control bill effective Jan 1; S&P AA rating CreditWatch Negative since Nov 25 | Groq ~$20B licensing deal; reported ~$250B SpaceX spend commitment (unconfirmed) | Short (1-2w), extreme volatility |
+| AMD | Hold; no new entries | Named in export-control bill effective Jan 1 | None new this session | Short (1-2w), elevated volatility |
+| GOOGL | Held at AVOID — tension flagged vs. confirmed price strength | Capex-ROI overhang persists | $1B FTC settlement; Gemini AI-agent rollout | Medium (1-3mo) |
+| MSFT | Hold; strong underlying fundamentals | AI-regulatory-scrutiny risk | Lower direct chip-bill exposure than peers | Medium (1-3mo) |
+| META | Hold; no new entries | AI capex/ROI skepticism persists despite rally participation | Best December since 2013 momentum | Short (1-2w) |
 
-**Sector news:** NVDA's confirmed, now doubly-anchored 5-day losing streak remains the sector's dominant story; TSM's export-rule-driven decline (Note 5) extends the AI-capex-skepticism tone into Semiconductors. Aschenbrenner alignment: **STRONG ★★★★☆ (held)**.
+**Sector news:** No fresher ticker-level own-price data this session beyond derived/directional Dec 28 moves. Aschenbrenner alignment: **STRONG ★★★★☆ (held)**.
 
 ### Semiconductors
 
-| Ticker | Signal | Price (Nov 20) | Technical Note | Dispute Severity |
-|--------|--------|------|-----------------|-------------------|
-| TSM | WATCH (unchanged) | No Nov 18-20 print found; fresher confirmed anchor now Nov 17's $359.69 (-3.68%, 2-source) | New US export-rule tightening (Note 5) | HIGH — no confirmed print today |
-| ASML | WATCH (unchanged) | No Nov 19/20 print found; thin/conflicting chain, best rough anchor ~$1,514.45 (Nov 9) | Chronic data gap; least reliable chain of the 18 | HIGH — no confirmed print today |
-| AMAT | WATCH (unchanged) | No Nov 19/20 print found; single-sourced Nov 18 candidate $352.30 (+0.88%, partial bounce) not firmly adopted | Post-earnings sell-the-news decline partially recovering | HIGH — no confirmed print today |
-| LRCX | WATCH (unchanged) | No Nov 14-20 print found; best anchor remains Nov 13's confirmed $225.92 | Self-contradictory Nov 17 candidate rejected (Note 13) | HIGH — no confirmed print today |
+| Ticker | Signal | Price (best confirmed) | Dispute Severity |
+|--------|--------|------|-------------------|
+| TSM | WATCH (unchanged) | **Dec 28 $348.03, ~flat** — new current-price anchor | MEDIUM |
+| ASML | WATCH (unchanged) | **Dec 28 $1,402.11 (+4.28%)** — new current-price anchor | HIGH (single-sourced, large move) |
+| AMAT | WATCH (unchanged) | **Dec 28 $303.99 (+2.17% day)** — new current-price anchor; scoring verdict PENDING (Note 2) | MEDIUM |
+| LRCX | WATCH (unchanged) | **Dec 28 ≈$185.93 (+3.84%)** — new anchor, clean anchor-chain confirmation vs. Dec 24 $179.05 | LOW-MEDIUM |
 
 | Ticker | Entry/Exit Zone | Risk Factor | Catalyst | Timeframe |
 |--------|-------------------|--------------|----------|-----------|
-| TSM | No new entries; hold through export-rule overhang | New Commerce Dept export-check tightening; data-exposure/reputational overhang; 2nm ramp margin drag | Q4 2026 earnings mid-Jan 2027 | Short (1-2w) |
-| ASML | No new entries; chronic data gap | China revenue step-down; AI-regulatory-scrutiny selloff exposure | Already reported (Q3 2026, Oct 14) | Medium (1-3mo) |
-| AMAT | No new entries; underlying view intact | Market reads the beat-and-raise as already priced in; sector-wide follow-through selling, partially bouncing | Fiscal Q4 FY2026 CONFIRMED beat-and-raise (Nov 12) | Short-to-medium |
-| LRCX | No new entries; underlying contrarian-value thesis unchanged | $25B buyback announced ~Nov 5; sector-wide selloff; chronic data gap | Fiscal Q1 FY2027 already reported (Oct 21) | Short-to-medium |
+| TSM | No new entries; hold | Export-control-bill overhang (equipment/servicing exposure) | Q4 2026 earnings mid-Jan 2027 | Short (1-2w) |
+| ASML | No new entries | Named as the bill's primary target (EUV lithography); China revenue step-down | Bill effective Jan 1 | Medium (1-3mo) |
+| AMAT | No new entries; underlying view intact | China-exposed revenue (~27%/$9.3B) now explicit and quantified | Bill effective Jan 1 | Short-to-medium |
+| LRCX | No new entries; contrarian-value thesis under real pressure | Largest China-revenue exposure of the four (~35%) | Next earnings Jan 27, 2027 | Short-to-medium |
 
-**Sector news:** TSM's new export-rule catalyst is a genuinely fresh, dated driver distinct from its Nov 12 data-exposure disclosure. Aschenbrenner alignment: **STRONG ★★★★☆ (held)**.
+**Sector news:** Best current-price-data-recovery sector this session (4/4 tickers newly dated to Dec 28), though none of it resolved a decisive scoring verdict (Note 2). Chip-export-control bill becomes law tomorrow — this sector's most direct, now-imminent exposure. Aschenbrenner alignment: **STRONG ★★★★☆ (held)**.
 
 ### Energy for AI
 
-| Ticker | Signal | Price (Nov 20) | Technical Note | Dispute Severity |
-|--------|--------|------|-----------------|-------------------|
-| VST | **WATCH (format-022 mechanical hold — underlying view ACCUMULATE)** | No Nov 19/20 print found; confirmed Nov 18 anchor $125.58 (-1.23%, 2 sources, carried forward) | Q3 2026 beat-and-raise (Nov 6) stands | HIGH — no confirmed print today |
-| CEG | **WATCH (format-022 mechanical hold — underlying view ACCUMULATE)** | No Nov 19/20 print found; confirmed Nov 18 anchor $262.74 (-1.99%, carried forward) | Q3 2026 beat-and-raise CONFIRMED (Nov 9) stands | HIGH — no confirmed print today |
-| OKLO | SPECULATIVE (unchanged, exempt) | No Nov 19/20 print found; confirmed Nov 18 anchor $22.02 now corroborated by a consistent Nov 17 $22.37 (Note 10) | Continuing multi-session decline | HIGH — exempt |
-| NRG | AVOID (unchanged, exempt) | No Nov 19/20 print found; best anchor remains Nov 16's $93.99 (single source) | Pulled back from post-earnings highs | HIGH — exempt |
-| SMR | AVOID (unchanged, exempt) | No Nov 19/20 print found; a new unconfirmed 3-point chain ($5.22→$4.625→~$4.35) plausibly resolves toward the lower end but not adopted as confirmed (Note 10) | Stale/disputed | HIGH — exempt |
+| Ticker | Signal | Price (best confirmed) | Dispute Severity |
+|--------|--------|------|-------------------|
+| VST | ACCUMULATE (unchanged) | Dec 22 $148.22, 4-source — no fresher print | LOW |
+| CEG | ACCUMULATE (unchanged) | Dec 22 $279.81, 4-source — no fresher print | LOW |
+| OKLO | SPECULATIVE (unchanged, exempt) | Dec 22 $20.39 — no fresher print | LOW |
+| NRG | AVOID (unchanged, exempt) | Dec 22 $107.82 — no fresher print | LOW |
+| SMR | AVOID (unchanged, exempt) | Dec 22 $2.73 — no fresher print | LOW |
 
 | Ticker | Entry/Exit Zone | Risk Factor | Catalyst | Timeframe |
 |--------|-------------------|--------------|----------|-----------|
-| VST | Held at WATCH (format-022); no new entries until a same-day print clears the hold | PJM capacity-market/regulatory uncertainty; integration risk on Cogentrix | Already reported Q3 2026 (Nov 6, confirmed beat-and-raise) | Medium (1-3mo) |
-| CEG | Held at WATCH (format-022); no new entries until a same-day print clears the hold | Execution/regulatory-approval risk on uprate program; DOE loan still conditional | Q3 2026 beat-and-raise CONFIRMED Nov 9 | Medium (1-3mo) |
-| OKLO | Small speculative size only | Binary/early-stage deployment risk; dilution risk | Aurora (Idaho) guided online 2028-2029 | Long, speculative |
-| NRG | No new entries; AVOID thesis intact | Chronic near-zero same-day price coverage | Q3 2026 results confirmed (beat, divestiture, flat guide) | Medium (1-3mo) |
-| SMR | No entry — AVOID thesis intact | Dilution/cash-burn risk; price dispute easing but still unresolved | Already reported (Nov 5/6) | Long, speculative-to-avoid |
+| VST | Entries considered near $148-149 | Texas data-center-moratorium political risk | Amazon/X-Energy Beaver Valley SMR deal (Dec 21) | Medium (1-3mo) |
+| CEG | Entries considered near $280 | Execution/regulatory risk on uprate program | New COO (Eggers) effective Jan 1 2027 | Medium (1-3mo) |
+| OKLO | Small speculative size only | Binary/early-stage deployment risk; price data HIGH-dispute | Lightbridge fuel-recycling MOU extension (Dec 17) | Long, speculative |
+| NRG | No new entries; AVOID thesis intact | No fresh dated catalyst this window | Texas 1.2GW data-center project status still unconfirmed | Medium (1-3mo) |
+| SMR | No entry — AVOID thesis intact | Dilution/cash-burn risk | Sector-sentiment-driven bounce, not NuScale-specific | Long, speculative-to-avoid |
 
-**Sector news:** VST and CEG both continue clean, well-corroborated (1-2 session-stale) holds; SMR's dispute shows signs of resolving toward its lower-end figures but isn't there yet. Aschenbrenner alignment: **STRONGEST ★★★★★ (held)**.
+**Sector news:** No fresh data this session; format-053 (Note 6) now gives this sector an index-proxy fallback (XLU) starting next session when it has no own price — any future application will need a genuinely-dated origin, learning from today's Notes 1-2. Aschenbrenner alignment: **STRONGEST ★★★★★ (held)**.
 
 ### Defense AI
 
-| Ticker | Signal | Price (Nov 20) | Technical Note | Dispute Severity |
-|--------|--------|------|-----------------|-------------------|
-| PLTR | WATCH (unchanged) | No Nov 19/20 print found; best anchor remains Nov 13's confirmed $167.99 (-2.09%, 2 sources) | Helsing's "Clarity" launched as a European Maven rival (Note: background) | HIGH — no confirmed print today |
-| BAH | AVOID (unchanged) | No Nov 19/20 print found; fresher confirmed anchor now Nov 13's $86.21 (-0.25%, Note 7) | No fresh political-spending news found | HIGH — no confirmed print today |
-| LMT | **WATCH (format-022 mechanical hold — underlying view ACCUMULATE)** | No Nov 19/20 print found; resolved anchor remains $596.04 (Nov 13); Nov 17 $590.34 candidate noted, not adopted (Note 8) | Record $292.0B backlog; multiple analyst PT raises | HIGH — no confirmed print today |
-| RTX | WATCH (unchanged) | No Nov 19/20 print found; fresher confirmed anchor now Nov 17's $198.00, consistent with Nov 13's $198.58 | Ex-dividend date is today, Nov 20 (Note 7, Note 9) | HIGH — no confirmed print today |
+| Ticker | Signal | Price (best confirmed) | Dispute Severity |
+|--------|--------|------|-------------------|
+| PLTR | WATCH (unchanged) | Dec 24 $208.16 (+0.16%) — no fresher print | LOW-MEDIUM |
+| BAH | WATCH (unchanged) | Dec 18 $107.10 — no fresher reliable print | HIGH |
+| LMT | **ACCUMULATE (format-022 hold LIFTED today — Note 7)** | **Dec 28 $623.61 (−0.19%), 2-source** | MEDIUM (down from HIGH) |
+| RTX | WATCH (unchanged) | Dec 18 $201.70 — conflicting Dec 28 directional reports, no $ confirmed | HIGH |
 
 | Ticker | Entry/Exit Zone | Risk Factor | Catalyst | Timeframe |
 |--------|-------------------|--------------|----------|-----------|
-| PLTR | Held at WATCH pending a fresh confirmed print | Valuation/"value trap" narrative; gradual European competitive pressure (Helsing) | Already reported Q3 2026 (Nov 2, confirmed) | Hold for data clarity |
-| BAH | No entries; AVOID thesis intact | Civil-segment revenue decline; defense-spending-scrutiny risk | Already reported fiscal Q2 2027 (Oct 23) | Medium (1-3mo) |
-| LMT | Held at WATCH (format-022) despite a bullish underlying view; accumulate only once a same-day print clears the hold | Aeronautics/F-35 execution drag; defense-spending-scrutiny risk | Already reported Q3 2026 (Oct 22); GMLRS milestone, analyst upgrades | Medium (1-3mo) |
-| RTX | Held at WATCH pending a fresh confirmed print; today's ex-div may create a mechanical dip to watch for (format-042) | Pratt & Whitney GTF supply-chain overhang; defense-spending-scrutiny risk | Already reported Q3 2026 (Oct 20) | Medium (1-3mo) |
+| PLTR | Held at WATCH | Valuation/"value trap" narrative | Zeta Global partnership expansion | Hold for data clarity |
+| BAH | New entries only at modest size, sector-beta-driven | Civil-segment revenue trend; price data itself unreliable | $16.1B Air Force contract (Dec 10) | Medium (1-3mo) |
+| LMT | **Entries considered on the hold lift** — underlying bullish case restored | Confirmed >$545M F-16 delay-related contract losses (mid-Dec), partly offset by PrSM flight-test success | F-35/PrSM program strength; OpenAI/ChatGPT Desktop workforce deployment | Medium (1-3mo) |
+| RTX | Held at WATCH pending a fresher 2-source print | Pratt & Whitney GTF supply-chain overhang (improving) | $1.9B Patriot fire-unit contract to Germany (Dec 17) | Medium (1-3mo) |
 
-**Sector news:** BAH and RTX both gained genuine incremental price confirmations this session; PLTR's European competitive-pressure story (Helsing) remains gradual background, not a same-session catalyst. Aschenbrenner alignment: **STRONGEST ★★★★★ (held)**.
-
----
-
-## Sector Relative Strength Ranking (format-003)
-
-No complete same-day (Nov 20) price set exists for any sector, so a formal ranking is not computed this session. Partial, directional color from the freshest available anchors: **Semiconductors** — TSM's confirmed Nov 17 -3.68% decline (new export-rule catalyst) makes it the sector's clear laggard this week; AMAT's modest Nov 18 bounce (+0.88%, single-sourced) is comparatively the steadiest. **AI Compute** — NVDA remains the sector's laggard on its confirmed 5-day slide; META's Nov 18 close was comparatively flat/stable.
-
----
-
-## Options Flow / Unusual Activity
-
-No reliably today-dated options-flow data was found for any of the 18 tickers this session. Skipping per standing practice.
+**Sector news:** LMT's hold lift (Note 7) is the session's one real signal-tier change. Chip-export-bill becomes law tomorrow; defense-AI exposure is indirect (software/platform, not export-controlled hardware). Aschenbrenner alignment: **STRONGEST ★★★★★ (held)**.
 
 ---
 
 ## Correlation Breakdown Alerts (format-013 standing section)
 
-No quantified same-day (Nov 20) price data exists for enough tickers to compute a formal (>2%-divergence) correlation-breakdown reading this session. Note the Nov 18 index-level divergence (Nasdaq +0.42% vs. S&P -0.23%/Dow -1.11%) in the Macro Overlay above as a market-breadth observation, not a stock-level correlation breakdown.
-
----
-
-## Cross-Source Price Divergence Flag (format-016 standing section)
-
-**HIGH (no confirmed print today):** NVDA, AMD, GOOGL, MSFT, META, TSM, ASML, AMAT, LRCX, VST, CEG, PLTR, BAH, LMT, RTX. **HIGH, exempt from format-022 (SPECULATIVE/AVOID tier):** OKLO, NRG, SMR (SMR additionally unresolved on its underlying price dispute, though trending toward resolution — Note 10).
-
----
-
-## HIGH-Dispute-Severity Signal Hold Protocol (format-022 standing section)
-
-**3 interventions today: VST (continuing), CEG (continuing), LMT (continuing).** *(Correction, post-publication: an automated PR review (Codex) correctly caught that this count had omitted LMT — the standing protocol applies on every report while a ticker's dispute severity stays HIGH and its underlying view is above WATCH, not only on the session a fresh discretionary upgrade triggers the hold; LMT meets both conditions unchanged from Nov 19, so it continues as a 3rd concurrent hold.)* All three are above the WATCH tier on their underlying fundamentals view and carry a HIGH dispute flag (no confirmed Nov 19/20 price), so all three remain mechanically held at WATCH.
-
----
-
-## Sector Correlation Table
-
-| Sector Pair | Trend | Rotation Signal |
-|-------------|-------|------------------|
-| AI Compute ↔ Semiconductors | NVDA's confirmed slide and TSM's new export-rule-driven decline both point to broad AI-capex-skepticism/export-policy pressure across both sectors | Not a divergence — both sectors moving together, no rotation signal |
-| Energy for AI ↔ Defense AI | Energy for AI's VST/CEG both held steady-to-slightly-down; Defense AI's BAH/RTX both gained modest incremental price clarity this session | Defense AI shows the fresher data picture of the two this session |
-| Broad market | Confirmed Nov 18 index declines (S&P -0.23%, Dow -1.11%) alongside a Nasdaq gain (+0.42%) — a genuine breadth divergence; VIX eased from 25.46 (Nov 17) to 24.52 (Nov 18) | Tech-led de-rating losing some momentum at the index level even as single names (NVDA, TSM) kept declining |
-
----
-
-## Aschenbrenner Thesis Alignment
-
-- **AI Compute: STRONG ★★★★☆ (held).** NVDA's confirmed beat-and-raise fundamentals remain the basis for this rating; the ongoing price slide and governance vacuum are a sentiment/leadership overhang, not a reversal of the demand-side thesis.
-- **Semiconductors: STRONG ★★★★☆ (held).** TSM's new export-rule overhang is a genuine near-term risk but does not by itself undercut the sector's underlying AI-capex-driven demand thesis; AMAT's confirmed beat-and-raise and partial post-earnings bounce support this.
-- **Energy for AI: STRONGEST ★★★★★ (held).** VST and CEG's modest, well-corroborated holds remain consistent with confirmed Q3 2026 beat-and-raise fundamentals underneath.
-- **Defense AI: STRONGEST ★★★★★ (held).** LMT's resolved, fundamentals-backed rally and RTX's steady incremental price confirmations both reinforce the sector's fundamentals; political-spending-scrutiny remains a near-term sentiment overhang for BAH specifically.
+No cross-sector divergence exceeding the 2% flag threshold identified this session given the limited fresh per-ticker data.
 
 ---
 
 ## Self-Scoring
 
-- **Actionability Score (AC): 100/100** — all 18 tickers carry a directional-bias signal, entry/exit guidance, a stated risk factor, a timeframe, and a catalyst.
-- **Coverage Score (CV): 100/100** — all 15 layers present (the price layer reports today's near-total blackout explicitly rather than omitting the layer).
-- **Accuracy Score (AS): 38.74%** (435/1123, 5-day lookback cumulative — unchanged; 0 decisive scores added today).
-- **Composite Score (CS): 75.49** (0.40×38.74 + 0.30×100 + 0.30×100 = 75.496, consistent with this project's standing treatment of this exact AS value).
+- **Actionability Score (AC):** 100/100 (per-ticker directional bias, entry/exit zone, risk factor, timeframe, and catalyst restored above for all 18 tickers)
+- **Coverage Score (CV):** 100/100 (unchanged — all 9 CV layers addressed; see issue #68 for the open question on this convention during data blackouts)
+- **Composite Score (CS):** **75.44** (0.40 × 38.59 + 0.30 × 100 + 0.30 × 100) — corrected from an initial 75.50 after the review findings in Notes 1-2
 
 ---
 
-## Loop 2 — Auto-Research
+## Summary
 
-### Approval Inbox
-GitHub `list_issues` (`MalikJPalamar/autoresearch`) checked for `needs-approval` and `approved` labels at session start via the GitHub MCP tool: both **empty**. No approvals opened or closed this session.
-
-### format-041 — Confirmed Form-4 Insider Transaction Confirmation Overlay: RESOLVED, DISCARD
-3-report run (Nov 18-20), 0 fires in all 3 reports. 3-report average CS 75.49 vs. baseline_cs 75.49 (delta 0.00) = DISCARD per this project's exact-zero-delta precedent. Reverted in methodology.md (section replaced with a DISCARDED writeup, consistent with every prior discarded experiment's treatment). The 10th consecutive zero-fire discard in the "confirmed-same-session-event override" family.
-
-### format-042 — Ex-Dividend-Adjusted Move Confirmation Protocol: ACTIVATED, report 1/3
-See Note 3 and Note 9 above. Signal-logic experiment, pre-approved 2026-08-20 (auto-evolve). `baseline_cs` = 75.49. Report 1/3: 0 verdicts available to adjust today (the Nov 13 batch scored 0 decisive regardless of any ex-div netting), logged as a 0-opportunity report. MSFT (ex-div Nov 19) and RTX (ex-div Nov 20) are both live test candidates for report 2/3 or 3/3 once a confirmed forward price lands on or after those dates.
-
-### Signal Changes Summary
-**0 discretionary signal changes today.** **3 format-022 mechanical holds continuing: VST, CEG, LMT** (corrected — see the HIGH-Dispute-Severity Signal Hold Protocol section above).
-
-### Data-Quality Notes
-1. NVDA's Nov 17/Nov 18 price chain cross-checks exactly, resolving what first looked like a conflict into a confirmation (Note 4).
-2. TSM, AMAT, BAH, and RTX all gained genuine incremental price anchors 1-5 sessions fresher than their prior bases (Notes 5-7).
-3. An unconfirmed, single-sourced AMD Nov 17 decline candidate (~14% implied move) was investigated and explicitly not adopted pending corroboration (Note 12).
-4. META's Italy fine was clarified as an ePrivacy/consent action (Garante), not an antitrust fine, correcting an earlier report's looser characterization.
-5. SMR's long-running >15% price dispute shows signs of resolving toward its lower-end figures via a new 3-point chain, but is not yet promoted to confirmed (Note 10).
-6. *(Addendum, post-publication)* An automated PR review (Codex) on this report's own PR caught two errors in the format-022 section, both corrected in place: the "2 interventions" tally had omitted LMT, which meets the standing protocol's conditions (HIGH dispute, underlying view above WATCH) unchanged from Nov 19 and should count as a 3rd continuing hold (VST, CEG, LMT). Codex separately flagged that format-042's dividend-netting window, as first drafted in methodology.md, should exclude the origin date itself from dividend eligibility — if a ticker goes ex-dividend on the origin date, that day's close already reflects the mechanical drop, so including it would double-count the adjustment; methodology.md corrected to run the window from the day after the origin date through the scoring date.
-
-### Supabase Mirror
-Sync attempted this session to project `tjaqenludemumniqhwva` (`reports`, `daily_prices`, `macro`, `experiments` tables); see commit log for outcome.
-
-### state.json
-Updated: `active_experiment: format-042`, `active_experiment_name: "Ex-Dividend-Adjusted Move Confirmation Protocol"`, `experiment_start_date: 2026-11-20`, `reports_scored: 1`, `baseline_cs: 75.49`, `awaiting_approval: false`, `queued_experiment: null`, `last_report_date: 2026-11-20`, `last_scored_date: 2026-11-20`, `last_cs: 75.49`, `last_as: 38.74`, `updated_by: "loop1+loop2"`.
+Two rounds of correction this session: the Dec 18 batch's last 4 "decisive" verdicts were found invalid (origin-date mismatch plus a window-measurement error), reverting cumulative AS/CS to 38.59%/75.44 — unchanged from Dec 23, since the Dec 18 batch never validly scored anything. This session's own two attempted Dec 23-batch scores (AMAT, LMT) were caught by the same review for using non-Dec-23 origins and corrected to PENDING. format-052 still resolves DISCARD (0/3 fire rate, now against the corrected baseline) and format-053 still activates, with a corrected baseline_cs of 75.44. LMT's hold-lift to ACCUMULATE is unaffected and stands on its own data-quality merits. The two items most needing Malik's attention remain the 37-day-old, 21+-PR `sa-main` backlog and issue #68's 36-day-old open scoring-methodology question — both now compounded by a demonstrated, recurring pattern of this project's own scoring logic mis-measuring index-proxy windows and mis-dating origins, which issue #68's resolution may want to address directly.
