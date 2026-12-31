@@ -964,37 +964,58 @@ made while it was active are not retroactively undone, consistent with
 how prior real-but-insufficient fires (format-012/017/018/049/050,
 etc.) were treated on their own DISCARDs.
 
-### Confirmed Broad-Rally Neutral-Signal Dampener (format-052, ACTIVE since 2026-12-28, report 1/3)
+### Confirmed Broad-Rally Neutral-Signal Dampener (format-052) — DISCARDED 2026-12-31
 
-3-report KEEP/DISCARD against baseline CS 75.52 (today's corrected CS;
-originally recorded as 75.38, corrected 2026-12-30 — see the 2026-12-28
-report's Note 13), reverted on DISCARD. Signal-logic/scoring-methodology
-experiment, pre-approved
-by Malik 2026-08-20 (auto-evolve, no fresh approval needed). Motivated
-directly by format-051's resolution: 8 of the 2026-12-28 report's 12
-incorrect verdicts were WATCH-tier tickers whose >3% lookback-window
-move was substantially beta-driven by a confirmed, dated, market-wide
-catalyst (the 2026-12-22 chip-export-bill selloff fully reversing into
-the 2026-12-23/24 US-China-trade-truce relief rally) rather than an
-idiosyncratic thesis miss — the existing neutral-signal rule (small
-move <1%="correct", large move >3%="incorrect") cannot distinguish the
-two. Rule: when a WATCH-tier ticker's lookback-window move exceeds
-±3% (which would otherwise score INCORRECT) but a confirmed broad-index
-move in the same direction, over the same window, exceeding ±2% exists
-(using the standing format-051 sector/index pairing: Nasdaq for AI
-Compute/Semiconductors, S&P 500 for Defense AI; this rule does not
-apply to Energy for AI, which has no established index pairing), AND
-the ticker's own move is within 1.5x the index's magnitude (i.e. not a
-meaningful idiosyncratic outlier layered on top of the beta move), AND
-no format-013 Correlation Breakdown divergence is flagged for that
-ticker's sector over the same window — score the verdict CORRECT
-("beta-dampened") instead of INCORRECT. Every such application is
-logged distinctly as "(beta-dampened)" in the scoring table, kept
-fully auditable and reversible on DISCARD — it does not retroactively
-alter any already-scored decision. Effective starting the 2026-12-28
-report. Report 1/3 begins next session (today's own batch already
-scored under the old rule, since this rule wasn't active yet when it
-was evaluated).
+format-052 ran its full 3-report evaluation (report 1/3 = 2026-12-29,
+report 2/3 = 2026-12-30, report 3/3 = 2026-12-31) and was DISCARDED:
+3-report average CS (75.52 + 75.52 + 75.50) / 3 = 75.51 vs. baseline CS
+75.52 (delta −0.01). Per this project's long-established near-zero/
+negative-delta precedent (format-015, -023, -025, -027, -028, -031,
+-033 through -041), reverted per the auto-evolve rule. The rule never
+fired a single dampening application in any of its 3 evaluation
+reports: report 1/3 and report 2/3 had zero decisive candidates to test
+it against at all (0-opportunity reports, themselves artifacts of the
+chronic exact-date-origin price blackout); report 3/3 (2026-12-31)
+finally produced 2 genuine candidates (AMAT via the Nasdaq proxy, LMT
+via the S&P 500 proxy) but both failed the rule's ±2%-same-direction
+index-move threshold (Nasdaq moved +0.30% against AMAT's −4.33%,
+opposite direction; S&P 500 moved +1.61% against LMT's +3.74%, same
+direction but under the 2% bar) — so the decision reflects the rarity
+of a genuinely qualifying beta-driven setup, not a demonstrated defect
+in the dampener logic itself. This is the 13th consecutive zero-or-
+near-zero-fire DISCARD in this project's broader "confirmed-same-
+session/beta-adjustment override" experiment family. See the
+2026-12-31 changelog entry for detail. This section is reverted to its
+pre-2026-12-28 form (no broad-rally neutral-signal dampener); the
+underlying format-051 sector/index-pairing convention it was built on
+remains available as informal context (not a scored mechanism) for
+Semiconductors/AI Compute (Nasdaq) and Defense AI (S&P 500).
+
+### Energy-for-AI Index-Proxy Pairing Extension (format-053, ACTIVE since 2026-12-31, report 1/3 begins next session)
+
+3-report KEEP/DISCARD against baseline CS 75.50 (today's corrected CS),
+reverted on DISCARD. Signal-logic experiment, pre-approved by Malik
+2026-08-20 (auto-evolve, no fresh approval needed). Motivated by a
+standing gap: format-051/052's index-proxy mechanism was explicitly
+scoped to AI Compute/Semiconductors (Nasdaq) and Defense AI (S&P 500)
+only, citing "no established index pairing yet" for Energy for AI
+(VST, CEG, OKLO, NRG, SMR) — the sector with this project's best
+own-price data-recovery record (4-5 source confirmed closes most
+sessions) but zero fallback mechanism on the sessions it does go dark.
+Rule: when a WATCH-tier Energy-for-AI ticker has no confirmed own
+price within the lookback window but a confirmed move in the
+**Utilities Select Sector SPDR (XLU)** exists over the same window,
+apply the identical format-051 small-move(<1%)="correct"/large-move
+(>3%)="incorrect" logic using XLU's move as the proxy. For AVOID-tier
+tickers in this sector (currently NRG, SMR), apply the standard
+directional-match rule (matches if XLU moves in the bearish-confirming
+direction by ≥1%, contradicts if it moves ≥1% the other way) using
+XLU as the proxy in place of an own price. ACCUMULATE/SPECULATIVE-tier
+tickers (currently VST, CEG, OKLO) are out of scope, consistent with
+how format-051/052 never applied outside WATCH/AVOID tiers. Every
+application is logged distinctly as "(XLU-proxy)" in the scoring
+table, fully auditable and reversible on DISCARD. Effective starting
+the 2026-12-31 report. Report 1/3 begins next session.
 
 ---
 
