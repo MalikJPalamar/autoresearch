@@ -944,57 +944,70 @@ retroactively undone.
 ### Broad-Index Beta-Adjusted Proxy Scoring Protocol (format-051) — DISCARDED 2026-12-28
 
 format-051 ran its full 3-report evaluation (2026-12-22 → 2026-12-28)
-and was DISCARDED: 3-report average CS = (75.49 + 75.44 + 75.52) / 3 =
-75.48 vs. baseline 75.49, delta −0.01 — a DISCARD per this project's
-near-zero-delta precedent (figures corrected 2026-12-30: an automated
-PR review on PR #97 found the Dec 18 batch's 13 own-price verdicts used
-stale pre-Dec-18 origins, invalidating them; see the 2026-12-28 report's
-Note 13 and the 2026-12-30 changelog entry for the full correction).
-This is
-despite the rule compiling a perfect 6/6 record across every
-application it ever made (0 opportunities report 1/3, 2/2 correct
-report 2/3 on PLTR/RTX, 4/4 correct report 3/3 on AMAT/BAH/LMT/RTX) —
-the CS decline came entirely from WATCH/AVOID tickers whose own prices
-*were* confirmed (and therefore outside this rule's scope) scoring
-genuinely incorrect against a strong market-wide move, not from any
-index-proxy misfire. See the 2026-12-28 changelog entry for detail.
-This section is reverted to its pre-2026-12-22 form (no broad-index
-proxy scoring rule); the 6 already-scored index-proxy applications
-made while it was active are not retroactively undone, consistent with
-how prior real-but-insufficient fires (format-012/017/018/049/050,
-etc.) were treated on their own DISCARDs.
+and was DISCARDED: 3-report average CS = (75.49 + 75.44 + 75.44) / 3 =
+75.46 vs. baseline 75.49, delta −0.03 — still a DISCARD per this
+project's near-zero/negative-delta precedent, though the figures have
+now been corrected twice. First (2026-12-30): an automated PR review on
+PR #97 found the Dec 18 batch's 13 own-price verdicts used stale
+pre-Dec-18 origins, invalidating them, leaving only the 4 index-proxy
+verdicts (AMAT/BAH/LMT/RTX) decisive (see the 2026-12-28 report's
+Note 13). Second (2026-12-31): an automated PR review on PR #99 found
+those remaining 4 index-proxy verdicts were *also* invalid — their own
+origins (Dec 10/Dec 11) were likewise not genuinely Dec 18, and the
+proxy itself was computed from a single day's index change rather than
+the full origin-to-forward window return, which when computed properly
+showed moves of +5.2% to +7.95%, not the <1% recorded (see the
+2026-12-28 report's Note 14 and the 2026-12-31 changelog entry). The
+rule's real record is therefore **0 validly-scored applications**, not
+6/6: report 1/3 had 0 opportunities; report 2/3's 2 PLTR/RTX
+applications (checking same-day index moves against the <1% band on
+Dec 22/23, a distinct and still-valid design from the window-return
+bug above) remain the only applications not implicated by either
+correction; report 3/3's 4 applications are fully invalidated. The CS
+decline across the 3-report window is therefore attributable to
+ordinary AS noise from WATCH/AVOID tickers with confirmed own prices,
+not to any demonstrated index-proxy success. See the 2026-12-28 and
+2026-12-31 changelog entries for detail. This section is reverted to
+its pre-2026-12-22 form (no broad-index proxy scoring rule); the 2
+PLTR/RTX applications from report 2/3 are not retroactively undone,
+consistent with how prior real-but-insufficient fires
+(format-012/017/018/049/050, etc.) were treated on their own DISCARDs.
 
 ### Confirmed Broad-Rally Neutral-Signal Dampener (format-052) — DISCARDED 2026-12-31
 
 format-052 ran its full 3-report evaluation (report 1/3 = 2026-12-29,
 report 2/3 = 2026-12-30, report 3/3 = 2026-12-31) and was DISCARDED:
-3-report average CS (75.52 + 75.52 + 75.50) / 3 = 75.51 vs. baseline CS
-75.52 (delta −0.01). Per this project's long-established near-zero/
-negative-delta precedent (format-015, -023, -025, -027, -028, -031,
--033 through -041), reverted per the auto-evolve rule. The rule never
-fired a single dampening application in any of its 3 evaluation
-reports: report 1/3 and report 2/3 had zero decisive candidates to test
-it against at all (0-opportunity reports, themselves artifacts of the
-chronic exact-date-origin price blackout); report 3/3 (2026-12-31)
-finally produced 2 genuine candidates (AMAT via the Nasdaq proxy, LMT
-via the S&P 500 proxy) but both failed the rule's ±2%-same-direction
-index-move threshold (Nasdaq moved +0.30% against AMAT's −4.33%,
-opposite direction; S&P 500 moved +1.61% against LMT's +3.74%, same
-direction but under the 2% bar) — so the decision reflects the rarity
-of a genuinely qualifying beta-driven setup, not a demonstrated defect
-in the dampener logic itself. This is the 13th consecutive zero-or-
-near-zero-fire DISCARD in this project's broader "confirmed-same-
-session/beta-adjustment override" experiment family. See the
-2026-12-31 changelog entry for detail. This section is reverted to its
-pre-2026-12-28 form (no broad-rally neutral-signal dampener); the
+3-report average CS (75.44 + 75.44 + 75.44) / 3 = 75.44 vs. corrected
+baseline CS 75.44 (delta 0.00). Per this project's exact-zero-delta
+precedent (format-015, -023, -034, -035, -038, -040, -041), reverted
+per the auto-evolve rule. The rule never fired a single dampening
+application in any of its 3 evaluation reports. Report 3/3
+(2026-12-31) initially appeared to produce 2 candidates (AMAT via the
+Nasdaq proxy, LMT via the S&P 500 proxy), but a same-session automated
+Codex review on this report's own PR (#99) found both used non-Dec-23
+origins (Dec 21 and Dec 18 respectively) and corrected them to PENDING
+before they ever reached the dampener test — so, as with reports 1/3
+and 2/3, there were zero decisive candidates to test it against at
+all. Both baseline_cs and the three per-report CS figures used above
+are also corrected from this session's second retroactive fix (the
+Dec 18 batch's remaining 4 index-proxy verdicts were separately found
+invalid — see the 2026-12-28 report's Note 14 and the 2026-12-31
+changelog entry): baseline_cs moves from 75.52 to **75.44**, and all
+three evaluation reports' CS move from 75.52/75.52/75.50 to a flat
+**75.44** throughout, since none of them ever added a valid new
+decisive score. This is the 13th consecutive zero-or-near-zero-fire
+DISCARD in this project's broader "confirmed-same-session/beta-
+adjustment override" experiment family. This section is reverted to
+its pre-2026-12-28 form (no broad-rally neutral-signal dampener); the
 underlying format-051 sector/index-pairing convention it was built on
 remains available as informal context (not a scored mechanism) for
 Semiconductors/AI Compute (Nasdaq) and Defense AI (S&P 500).
 
 ### Energy-for-AI Index-Proxy Pairing Extension (format-053, ACTIVE since 2026-12-31, report 1/3 begins next session)
 
-3-report KEEP/DISCARD against baseline CS 75.50 (today's corrected CS),
-reverted on DISCARD. Signal-logic experiment, pre-approved by Malik
+3-report KEEP/DISCARD against baseline CS 75.44 (today's twice-corrected
+CS — see the format-052 entry above), reverted on DISCARD. Signal-logic
+experiment, pre-approved by Malik
 2026-08-20 (auto-evolve, no fresh approval needed). Motivated by a
 standing gap: format-051/052's index-proxy mechanism was explicitly
 scoped to AI Compute/Semiconductors (Nasdaq) and Defense AI (S&P 500)

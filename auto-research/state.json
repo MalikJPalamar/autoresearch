@@ -4,7 +4,7 @@
   "active_experiment_name": "Energy-for-AI Index-Proxy Pairing Extension",
   "experiment_start_date": "2026-12-31",
   "reports_scored": 0,
-  "baseline_cs": 75.50,
+  "baseline_cs": 75.44,
   "awaiting_approval": true,
   "awaiting_approval_since": "2026-11-25",
   "approval_issue": 68,
@@ -13,8 +13,8 @@
   "queued_experiment_issue": null,
   "last_report_date": "2026-12-31",
   "last_scored_date": "2026-12-31",
-  "last_cs": 75.50,
-  "last_as": 38.74,
+  "last_cs": 75.44,
+  "last_as": 38.59,
   "updated_by": "loop1+loop2",
-  "updated_at": "2026-12-31T21:45:00Z"
+  "updated_at": "2026-12-31T21:50:00Z"
 }
