@@ -68,6 +68,7 @@ After each report or kept experiment, push to the current branch.
   (pre-approved by Malik 2026-08-20)
 - Requires approval: adding/removing layers, changing weights, modifying tickers,
   un-measured signal-logic changes
-- Current: format-011 Price Verification Protocol ACTIVE; format-012 RSI-Threshold
-  Signal Override APPROVED (issue #19) and queued behind it
+- Current: see `auto-research/state.json` for the live experiment pointer — this
+  line has gone stale more than once (format-011/format-012 both resolved back
+  in August 2026). Do not rely on this line; it is historical context only.
 - Never stop to ask — run autonomously until the session ends
